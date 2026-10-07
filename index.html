@@ -18,23 +18,19 @@
         font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
       main { text-align: center; padding: 2rem; }
-      .engineering { width: 184px; height: 112px; margin: 0 auto 1.5rem; color: #757a72; }
-      .engineering svg { display: block; width: 100%; height: 100%; overflow: visible; }
-      .trace { fill: none; stroke: currentColor; stroke-width: 1; opacity: .3; }
-      .signal { fill: none; stroke: #62856a; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 9 130; animation: signal 4s linear infinite; }
-      .signal.reverse { animation-direction: reverse; animation-delay: -2s; }
-      .chip { fill: #f7f7f4; stroke: #979e91; stroke-width: 1; }
-      .code { fill: #444e40; font: 18px ui-monospace, SFMono-Regular, Menlo, monospace; }
-      .cursor { fill: #62856a; animation: blink 1.5s steps(2, start) infinite; }
-      .node { fill: #f7f7f4; stroke: #979e91; stroke-width: 1; }
-      .halo { fill: #62856a; opacity: .12; transform-origin: 92px 56px; animation: breathe 4s ease-in-out infinite; }
-      @keyframes signal { to { stroke-dashoffset: -139; } }
-      @keyframes blink { to { opacity: 0; } }
-      @keyframes breathe { 50% { transform: scale(1.15); opacity: .05; } }
+      .name { position: relative; width: min(660px, 88vw); margin: 0 auto 2rem; padding: 3rem 0; isolation: isolate; }
+      .lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: -1; }
+      .lines path { fill: none; stroke: #161616; stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 65 230 12 180; animation: run 2.8s linear infinite; }
+      .lines path:nth-child(2) { stroke: #767dff; stroke-width: 1.8; stroke-dasharray: 100 310 5 90; animation-duration: 2s; animation-direction: reverse; }
+      .lines path:nth-child(3) { stroke: #999b92; stroke-dasharray: 24 160 80 260; animation-duration: 3.7s; }
+      .lines path:nth-child(4) { stroke: #767dff; stroke-dasharray: 4 100 35 290; animation-duration: 1.8s; }
+      .lines path:nth-child(5) { stroke-dasharray: 40 350 8 160; animation-duration: 2.4s; animation-direction: reverse; }
+      @keyframes run { to { stroke-dashoffset: -1461; } }
       @media (prefers-reduced-motion: reduce) {
-        .signal, .cursor, .halo { animation: none; }
+        .lines path { animation: none; }
       }
-      h1 { margin: 0 0 1.25rem; font-size: clamp(2rem, 6vw, 4rem); font-weight: 500; letter-spacing: -.06em; }
+      h1 { margin: 0; font-size: clamp(2rem, 6vw, 4rem); font-weight: 500; letter-spacing: -.06em; }
+      h1 span { background: #f7f7f4; box-shadow: 0 0 20px 14px #f7f7f4; }
       a {
         display: inline-block;
         padding: .7rem 1.15rem;
@@ -50,24 +46,16 @@
   </head>
   <body>
     <main>
-      <div class="engineering" aria-hidden="true">
-        <svg viewBox="0 0 184 112" xmlns="http://www.w3.org/2000/svg">
-          <circle class="halo" cx="92" cy="56" r="40" />
-          <path class="trace" d="M8 28H36L52 44H64 M8 84H36L52 68H64 M120 44H132L148 28H176 M120 68H132L148 84H176 M80 8V28 M104 8V28 M80 84V104 M104 84V104" />
-          <path class="signal" d="M8 28H36L52 44H64 M120 68H132L148 84H176" />
-          <path class="signal reverse" d="M8 84H36L52 68H64 M120 44H132L148 28H176" />
-          <rect class="chip" x="64" y="28" width="56" height="56" rx="12" />
-          <text class="code" x="74" y="62">&lt;/&gt;</text>
-          <rect class="cursor" x="101" y="68" width="8" height="2" rx="1" />
-          <g class="node">
-            <circle cx="8" cy="28" r="3" /><circle cx="8" cy="84" r="3" />
-            <circle cx="176" cy="28" r="3" /><circle cx="176" cy="84" r="3" />
-            <circle cx="80" cy="8" r="2" /><circle cx="104" cy="8" r="2" />
-            <circle cx="80" cy="104" r="2" /><circle cx="104" cy="104" r="2" />
-          </g>
+      <div class="name">
+        <svg class="lines" viewBox="0 0 660 180" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M20 98C-40 4 240 6 440 30S730 126 586 153S180 182 58 129S146 28 335 38S682 70 630 120" />
+          <path d="M12 134C130 186 598 4 640 40S494 178 266 150S-36 72 80 32S466 6 616 108" />
+          <path d="M40 58L150 26L224 44L380 14L526 40L650 24M8 151L126 122L222 160L412 136L492 162L650 120" />
+          <path d="M84 12C252 78 482 174 604 164M36 166C226 146 420 12 620 16" />
+          <path d="M6 86C86 24 160 142 264 158S516 12 612 64S656 146 554 152" />
         </svg>
+        <h1><span>Hey I am Manish</span></h1>
       </div>
-      <h1>Hey I am Manish</h1>
       <a href="https://github.com/Man1shMandal/oreo" target="_blank" rel="noreferrer">Try Oreo</a>
     </main>
   </body>
