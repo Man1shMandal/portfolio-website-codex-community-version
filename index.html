@@ -18,19 +18,16 @@
         font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
       main { text-align: center; padding: 2rem; }
-      .name { position: relative; width: min(660px, 88vw); margin: 0 auto 2rem; padding: 3rem 0; isolation: isolate; }
-      .lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: -1; }
-      .lines path { fill: none; stroke: #161616; stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 65 230 12 180; animation: run 2.8s linear infinite; }
-      .lines path:nth-child(2) { stroke: #767dff; stroke-width: 1.8; stroke-dasharray: 100 310 5 90; animation-duration: 2s; animation-direction: reverse; }
-      .lines path:nth-child(3) { stroke: #999b92; stroke-dasharray: 24 160 80 260; animation-duration: 3.7s; }
-      .lines path:nth-child(4) { stroke: #767dff; stroke-dasharray: 4 100 35 290; animation-duration: 1.8s; }
-      .lines path:nth-child(5) { stroke-dasharray: 40 350 8 160; animation-duration: 2.4s; animation-direction: reverse; }
-      @keyframes run { to { stroke-dashoffset: -1461; } }
-      @media (prefers-reduced-motion: reduce) {
-        .lines path { animation: none; }
+      h1 { margin: 0 0 1.5rem; font-size: clamp(2rem, 6vw, 4rem); font-weight: 500; letter-spacing: -.06em; }
+      .oreo-link { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+      .cookie { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 8px 5px #16161622); animation: cookie-float 4s ease-in-out infinite; }
+      @keyframes cookie-float {
+        0%, 100% { transform: translateY(3px) rotate(-12deg); }
+        50% { transform: translateY(-8px) rotate(12deg); filter: drop-shadow(0 15px 8px #16161616); }
       }
-      h1 { margin: 0; font-size: clamp(2rem, 6vw, 4rem); font-weight: 500; letter-spacing: -.06em; }
-      h1 span { background: #f7f7f4; box-shadow: 0 0 20px 14px #f7f7f4; }
+      @media (prefers-reduced-motion: reduce) {
+        .cookie { animation: none; }
+      }
       a {
         display: inline-block;
         padding: .7rem 1.15rem;
@@ -46,17 +43,11 @@
   </head>
   <body>
     <main>
-      <div class="name">
-        <svg class="lines" viewBox="0 0 660 180" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M20 98C-40 4 240 6 440 30S730 126 586 153S180 182 58 129S146 28 335 38S682 70 630 120" />
-          <path d="M12 134C130 186 598 4 640 40S494 178 266 150S-36 72 80 32S466 6 616 108" />
-          <path d="M40 58L150 26L224 44L380 14L526 40L650 24M8 151L126 122L222 160L412 136L492 162L650 120" />
-          <path d="M84 12C252 78 482 174 604 164M36 166C226 146 420 12 620 16" />
-          <path d="M6 86C86 24 160 142 264 158S516 12 612 64S656 146 554 152" />
-        </svg>
-        <h1><span>Hey I am Manish</span></h1>
+      <h1>Hey I am Manish</h1>
+      <div class="oreo-link">
+        <a href="https://github.com/Man1shMandal/oreo" target="_blank" rel="noreferrer">Try Oreo</a>
+        <img class="cookie" src="assets/oreo.png" width="64" height="64" alt="" aria-hidden="true" />
       </div>
-      <a href="https://github.com/Man1shMandal/oreo" target="_blank" rel="noreferrer">Try Oreo</a>
     </main>
   </body>
 </html>
