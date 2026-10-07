@@ -1,6 +1,6 @@
 # Manish.engineer
 
-Personal portfolio site, built as one dependency-free static HTML page.
+Animated Project OREO launch page, built as one dependency-free static HTML page.
 
 ## Uploading it
 
