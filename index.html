@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Manish Kumar Mandal" />
-    <title>Manish Kumar Mandal</title>
+    <meta name="description" content="Manish — engineering, code, and things that work." />
+    <title>Manish</title>
     <style>
       :root { color-scheme: light; }
       * { box-sizing: border-box; }
@@ -17,7 +17,23 @@
         color: #161616;
         font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
-      main { text-align: center; }
+      main { text-align: center; padding: 2rem; }
+      .engineering { width: 184px; height: 112px; margin: 0 auto 1.5rem; color: #757a72; }
+      .engineering svg { display: block; width: 100%; height: 100%; overflow: visible; }
+      .trace { fill: none; stroke: currentColor; stroke-width: 1; opacity: .3; }
+      .signal { fill: none; stroke: #62856a; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 9 130; animation: signal 4s linear infinite; }
+      .signal.reverse { animation-direction: reverse; animation-delay: -2s; }
+      .chip { fill: #f7f7f4; stroke: #979e91; stroke-width: 1; }
+      .code { fill: #444e40; font: 18px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .cursor { fill: #62856a; animation: blink 1.5s steps(2, start) infinite; }
+      .node { fill: #f7f7f4; stroke: #979e91; stroke-width: 1; }
+      .halo { fill: #62856a; opacity: .12; transform-origin: 92px 56px; animation: breathe 4s ease-in-out infinite; }
+      @keyframes signal { to { stroke-dashoffset: -139; } }
+      @keyframes blink { to { opacity: 0; } }
+      @keyframes breathe { 50% { transform: scale(1.15); opacity: .05; } }
+      @media (prefers-reduced-motion: reduce) {
+        .signal, .cursor, .halo { animation: none; }
+      }
       h1 { margin: 0 0 1.25rem; font-size: clamp(2rem, 6vw, 4rem); font-weight: 500; letter-spacing: -.06em; }
       a {
         display: inline-block;
@@ -34,8 +50,25 @@
   </head>
   <body>
     <main>
-      <h1>Hey I am Manish Kumar Mandal</h1>
-      <a href="https://github.com/Man1shMandal/oreo" target="_blank" rel="noreferrer">oreo</a>
+      <div class="engineering" aria-hidden="true">
+        <svg viewBox="0 0 184 112" xmlns="http://www.w3.org/2000/svg">
+          <circle class="halo" cx="92" cy="56" r="40" />
+          <path class="trace" d="M8 28H36L52 44H64 M8 84H36L52 68H64 M120 44H132L148 28H176 M120 68H132L148 84H176 M80 8V28 M104 8V28 M80 84V104 M104 84V104" />
+          <path class="signal" d="M8 28H36L52 44H64 M120 68H132L148 84H176" />
+          <path class="signal reverse" d="M8 84H36L52 68H64 M120 44H132L148 28H176" />
+          <rect class="chip" x="64" y="28" width="56" height="56" rx="12" />
+          <text class="code" x="74" y="62">&lt;/&gt;</text>
+          <rect class="cursor" x="101" y="68" width="8" height="2" rx="1" />
+          <g class="node">
+            <circle cx="8" cy="28" r="3" /><circle cx="8" cy="84" r="3" />
+            <circle cx="176" cy="28" r="3" /><circle cx="176" cy="84" r="3" />
+            <circle cx="80" cy="8" r="2" /><circle cx="104" cy="8" r="2" />
+            <circle cx="80" cy="104" r="2" /><circle cx="104" cy="104" r="2" />
+          </g>
+        </svg>
+      </div>
+      <h1>Hey I am Manish</h1>
+      <a href="https://github.com/Man1shMandal/oreo" target="_blank" rel="noreferrer">Try Oreo</a>
     </main>
   </body>
 </html>
