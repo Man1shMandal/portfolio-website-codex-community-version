@@ -36,4 +36,4 @@ Respects prefers-reduced-motion. Photo re-exported at full 2160px.
 Verified in real-time Chrome via CDP at 1440x900, 1920x1080, 1024x768,
 844x390, 390x844 and 375x667: no overflow, text fully revealed.
 Headless --screenshot catches the intro mid-animation, so use CDP to check.
-Next: user previews; push only after an explicit OK.
+Pushed as 0980a49 with user approval. Vercel deployed it; live site checked at 1440x900. Links checked: GitHub, Instagram, Oreo (200); LinkedIn blocks bots (999, then sign-in page), so the user should click it to confirm.
