@@ -12,3 +12,28 @@ config corrected it. No remaining work for this link change.
 2026-10-22: Updated the homepage and README to describe Oreo as a learning
 project: a chat interface powered by AI agents, exploring reasoning, tools,
 memory, and agent coordination on top of existing language models.
+
+2026-11-03: Committed and pushed the Connect with me section (3c10130): Email
+(mailto + copy-to-clipboard toast), GitHub, LinkedIn, Instagram. Links match the
+resume. Vercel auto-deployed from the push and www.manish.engineer serves it.
+The user asked to preview before pushing, but the request arrived after the push.
+
+2026-11-03 (later, uncommitted): Tab title now "Who is Manish?". Added the user's
+photo (assets/manish-mountains.jpg, resized from
+Desktop originals, no GPS data). Rebuilt as a one-screen layout with no scroll:
+wide screens have photos stacked left and text right; tall screens have photos
+side by side on top. Later: eye photo removed at user request; only the mountain photo is used. Checked 8 viewports (1920x1080 to 800x500, 500 wide):
+no overflow at any of them.
+Next: user previews locally; push only after explicit OK.
+
+2026-11-03 (redesign, uncommitted): Rebuilt index.html as a fixed composition
+that scales as one piece: 1440x900 on wide screens, 390x844 when aspect < 4/5.
+Every size is N * --u, where --u = min(vw/W, svh/H).
+Animations: scan-line photo reveal, letter-by-letter focus-in on the name,
+decoding labels, a canvas dot field that reacts to the cursor and ripples on
+click, 3D photo tilt with sheen, magnetic buttons, live Bengaluru clock.
+Respects prefers-reduced-motion. Photo re-exported at full 2160px.
+Verified in real-time Chrome via CDP at 1440x900, 1920x1080, 1024x768,
+844x390, 390x844 and 375x667: no overflow, text fully revealed.
+Headless --screenshot catches the intro mid-animation, so use CDP to check.
+Next: user previews; push only after an explicit OK.
