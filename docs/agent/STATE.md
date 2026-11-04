@@ -37,3 +37,10 @@ Verified in real-time Chrome via CDP at 1440x900, 1920x1080, 1024x768,
 844x390, 390x844 and 375x667: no overflow, text fully revealed.
 Headless --screenshot catches the intro mid-animation, so use CDP to check.
 Pushed as 0980a49 with user approval. Vercel deployed it; live site checked at 1440x900. Links checked: GitHub, Instagram, Oreo (200); LinkedIn blocks bots (999, then sign-in page), so the user should click it to confirm.
+
+2026-11-04: Replaced index.html with the v2 redesign (dark violet theme, 3D photo hero with
+moving walls of work, fixed year rail, Twitter-style journey feed from birth 22 Jan 2004,
+side panel). All content lives in one CONTENT block in the script. Per-moment logo slots load
+assets/logos/<name>.svg|png with monogram fallback (see assets/IMAGES.md). Résumé regenerated
+as ManishResume.pdf (one page, embedded Inter, HackerRank Orchestrated 215/~4,000 added).
+Pushed with user approval.
