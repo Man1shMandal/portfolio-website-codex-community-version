@@ -255,7 +255,7 @@ footer{margin-top:90px;display:flex;justify-content:space-between;gap:10px;font-
    ════════════════════════════════════════════════════════════ */
 const ME={
   name:'Manish Kumar Mandal',handle:'@man1shmandal',
-  email:'connect.manishmandal@gmail.com',resume:'ManishResume.pdf',
+  email:'connect.manishmandal@gmail.com',resume:'ManishResume.pdf?v=2026-11-04',
   github:'https://github.com/Man1shMandal',linkedin:'https://www.linkedin.com/in/man1shmandal',instagram:'https://www.instagram.com/man1shmandal/',
   oreo:'https://oreo.manish.engineer',born:'2004-01-22T22:20:00+05:30'
 };
@@ -298,7 +298,7 @@ const ext=u=>u.startsWith('mailto:')?'':' target="_blank" rel="noopener"';
 const LINKS=[['mailto:'+ME.email,'mail','Email'],[ME.linkedin,'in','LinkedIn'],[ME.github,'gh','GitHub'],[ME.instagram,'ig','Instagram']];
 
 /* ── actions ─────────────────────────────────────────────── */
-const ACT=`<a class="btn" href="${ME.resume}" download><span class="bi">${IC.dl}</span>Download résumé</a><a class="btn2 mail" href="mailto:${ME.email}">${IC.mail}Email me</a><span class="icg">`+LINKS.slice(1).map(l=>`<a class="ic" href="${l[0]}" aria-label="${l[2]}" data-tip="${l[2]}"${ext(l[0])}>${IC[l[1]]}</a>`).join('')+'</span>';
+const ACT=`<a class="btn" href="${ME.resume}" download="Manish-Kumar-Mandal-Resume.pdf"><span class="bi">${IC.dl}</span>Download résumé</a><a class="btn2 mail" href="mailto:${ME.email}">${IC.mail}Email me</a><span class="icg">`+LINKS.slice(1).map(l=>`<a class="ic" href="${l[0]}" aria-label="${l[2]}" data-tip="${l[2]}"${ext(l[0])}>${IC[l[1]]}</a>`).join('')+'</span>';
 $('#act').innerHTML=ACT;$('#act2').innerHTML=ACT;
 
 /* ── rail ────────────────────────────────────────────────── */
@@ -358,7 +358,7 @@ $('#side').innerHTML=`
 <div class="box rv"><h3>Highlights</h3><ul>${HIGHLIGHTS.map(x=>`<li>${x}</li>`).join('')}</ul></div>
 <div class="box rv"><h3>Toolkit</h3><div class="chips">${TOOLKIT.map(x=>`<span>${x}</span>`).join('')}</div></div>
 <div class="box rv"><h3>More on GitHub</h3>${MORE.map(r=>`<a class="repo" href="${ME.github+r[2]}" target="_blank" rel="noopener"><b>${r[0]}</b><small>${r[1]}</small></a>`).join('')}</div>
-<div class="box rv"><a class="cvw" href="${ME.resume}" download>${IC.dl}Download résumé</a><div class="ls">${LINKS.map(l=>`<a href="${l[0]}" aria-label="${l[2]}"${ext(l[0])}>${IC[l[1]]}</a>`).join('')}</div></div>`;
+<div class="box rv"><a class="cvw" href="${ME.resume}" download="Manish-Kumar-Mandal-Resume.pdf">${IC.dl}Download résumé</a><div class="ls">${LINKS.map(l=>`<a href="${l[0]}" aria-label="${l[2]}"${ext(l[0])}>${IC[l[1]]}</a>`).join('')}</div></div>`;
 
 /* ── 3D photo + walls follow the cursor ──────────────────── */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer:fine)').matches&&!reduce;
