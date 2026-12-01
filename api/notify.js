@@ -1,9 +1,9 @@
-// Vercel serverless function: forwards résumé downloads and "connect" clicks
+// Vercel serverless function: forwards resume downloads and "connect" clicks
 // to a private ntfy.sh topic, so the owner gets a phone push.
 // Setup: set NTFY_TOPIC (a long random string) in Vercel → Project → Settings →
 // Environment Variables, then subscribe to that topic in the ntfy app.
 const LABEL = {
-  resume: '📄 Résumé downloaded',
+  resume: '📄 Resume downloaded',
   email: '✉️ Someone clicked Email',
   linkedin: '💼 LinkedIn click',
   github: '🐙 GitHub click',

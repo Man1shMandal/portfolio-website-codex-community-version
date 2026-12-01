@@ -167,3 +167,11 @@ it lives only in Vercel and the user's ntfy app). Redeployed by pushing this not
 Resume replaced with the user's new one-page PDF (from Desktop, Manish_Kumar_Mandal_Resume.pdf)
 at ManishResume.pdf; links now ?v=2026-12-01. While the overlay is up, the old hero
 centre card is hidden (it peeked out above the panel as a grey ghost card, esp. on phones).
+
+2026-12-02 (alerts live): The earlier dashboard save never reached this project (env ls
+was empty). Logged in with the Vercel CLI and added NTFY_TOPIC for production, preview
+and development. Deployed production from a clean `git archive HEAD` copy, because a
+plain `vercel --prod` from the working folder uploads untracked files (the video,
+preview/, .claude/). Checked: bogus event -> 400, test "resume" event -> ntfy got the
+message. The alert label now says "Resume" (the header strips non-ASCII, so "Résumé"
+showed as "Rsum"). Deploy future changes by pushing to main, not with `vercel` from here.
