@@ -492,7 +492,7 @@ html.wip-lock .hero .center{visibility:hidden}
 @media (max-width:1024px){
   #wip{place-items:center;padding:14px}
   #wip .wstage{max-width:560px}
-  #wip .wpanel{grid-template-columns:1fr;border-radius:20px}
+  #wip .wpanel{grid-template-columns:minmax(0,1fr);border-radius:20px}
   #wip .wph{order:-1;min-height:0;aspect-ratio:2/1}
   #wip .wph img{object-position:30% 42%}
   #wip .wbody{padding:18px 18px 16px}
@@ -529,6 +529,7 @@ html.wip-lock .hero .center{visibility:hidden}
   #wip .wveil{background:#0a0a09b8}
 }
 @keyframes wkb{from{transform:scale(1)}to{transform:scale(1.07) translate(-1.5%,1%)}}
+@media (max-width:380px){#wip .wmail a{font-size:13px;gap:7px}#wip .wmail svg{width:15px;height:15px}#wip .wmail button{padding:0 8px;font-size:11.5px}#wip .wbody{padding:16px 15px 14px}#wip{padding:10px}}
 @media (max-width:480px){#wip .wbtn.wpri{flex:1;justify-content:center}#wip .wsoc{margin-left:0}#wip .whd span#wip-c{display:none}}
 @media (prefers-reduced-motion:reduce){#wip *{animation:none!important;transition:none!important}#wip .wblack,#wip .wline{display:none}}
 </style>
