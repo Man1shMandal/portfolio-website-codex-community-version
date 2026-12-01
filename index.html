@@ -412,5 +412,164 @@ tick();setInterval(tick,1000);
 /* ── email buttons also copy the address ─────────────────── */
 document.querySelectorAll('.mail').forEach(a=>a.addEventListener('click',()=>{navigator.clipboard?.writeText(ME.email).then(()=>{const t=$('#toast');t.classList.add('on');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('on'),2200)}).catch(()=>{})}));
 </script>
+
+<!-- ═══ WIP OVERLAY — remove this block when the new site ships ═══ -->
+<style>
+#wip{--bg:#0d0d0c;--ink:#efede8;--mid:#8e8b84;--dim:#5b5953;--rule:#ffffff14;--card:#1c1b1a;
+  position:fixed;inset:0;z-index:9999;overflow:auto;display:grid;place-items:center;padding:clamp(12px,4vw,56px);box-sizing:border-box;
+  color:var(--ink);font-family:"Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+/* the live site behind, in the dark; slow work lights drift over it and show it in colour */
+#wip .wveil{position:fixed;inset:0;pointer-events:none;background:#0a0a09e0;-webkit-backdrop-filter:grayscale(1);backdrop-filter:grayscale(1);
+  -webkit-mask:radial-gradient(circle var(--r1,240px) at var(--x1,-999px) var(--y1,-999px),#0000 0,#0000 12%,#000 100%),radial-gradient(circle var(--r2,240px) at var(--x2,-999px) var(--y2,-999px),#0000 0,#0000 12%,#000 100%),radial-gradient(circle var(--r3,240px) at var(--x3,-999px) var(--y3,-999px),#0000 0,#0000 12%,#000 100%),radial-gradient(circle var(--r4,240px) at var(--x4,-999px) var(--y4,-999px),#0000 0,#0000 12%,#000 100%);-webkit-mask-composite:source-in;mask:radial-gradient(circle var(--r1,240px) at var(--x1,-999px) var(--y1,-999px),#0000 0,#0000 12%,#000 100%),radial-gradient(circle var(--r2,240px) at var(--x2,-999px) var(--y2,-999px),#0000 0,#0000 12%,#000 100%),radial-gradient(circle var(--r3,240px) at var(--x3,-999px) var(--y3,-999px),#0000 0,#0000 12%,#000 100%),radial-gradient(circle var(--r4,240px) at var(--x4,-999px) var(--y4,-999px),#0000 0,#0000 12%,#000 100%);mask-composite:intersect}
+#wip .wlamps{position:fixed;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle var(--r1,240px) at var(--x1,-999px) var(--y1,-999px),#ffd9a01a,#0000 70%),radial-gradient(circle var(--r2,240px) at var(--x2,-999px) var(--y2,-999px),#ffd9a01a,#0000 70%),radial-gradient(circle var(--r3,240px) at var(--x3,-999px) var(--y3,-999px),#ffd9a01a,#0000 70%),radial-gradient(circle var(--r4,240px) at var(--x4,-999px) var(--y4,-999px),#ffd9a01a,#0000 70%)}
+/* opening sequence */
+#wip .wblack{position:fixed;inset:0;z-index:4;background:#080807;pointer-events:none;animation:wout 1.5s ease 1.25s forwards}
+@keyframes wout{to{opacity:0;visibility:hidden}}
+#wip .wstage{position:relative;z-index:5;width:min(1000px,100%)}
+#wip .wline{position:absolute;z-index:3;left:0;right:0;top:50%;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,#fff0,#fff 20%,#fff 80%,#fff0);box-shadow:0 0 14px 1px #ffffffa0;
+  transform:scaleX(0);opacity:0;animation:wline 1.15s cubic-bezier(.7,0,.2,1) .2s forwards}
+@keyframes wline{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+#wip .wch{display:inline-block;animation:wch .9s cubic-bezier(.2,.75,.2,1) backwards;animation-delay:calc(1.05s + var(--d)*38ms)}
+@keyframes wch{from{opacity:0;transform:translateY(.45em);filter:blur(8px)}}
+#wip .wq{animation:wq .9s cubic-bezier(.2,.75,.2,1) backwards;animation-delay:calc(1.4s + var(--i)*110ms)}
+@keyframes wq{from{opacity:0;transform:translateY(10px);filter:blur(4px)}}
+/* the panel */
+#wip .wpanel{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  background:#121211;border-radius:18px;overflow:hidden;
+  box-shadow:0 0 0 1px #ffffff14,inset 0 1px 0 #ffffff0d,0 40px 100px -30px #000;
+  animation:wopen 1s cubic-bezier(.7,0,.2,1) .75s backwards;
+  transform:perspective(1600px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.2,.75,.2,1);will-change:transform}
+#wip .wpanel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:var(--sh,0);transition:opacity .5s;
+  background:radial-gradient(520px circle at var(--px,50%) var(--py,50%),#ffffff12,#0000 60%)}
+@keyframes wopen{from{clip-path:inset(50% 0 50% 0 round 18px)}to{clip-path:inset(0 0 0 0 round 18px)}}
+#wip .wbody{display:flex;flex-direction:column;padding:clamp(24px,3vw,40px)}
+#wip .whd{display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--dim)}
+#wip .whd h2{margin:0;font-size:clamp(30px,2.9vw,40px);line-height:1;font-weight:650;letter-spacing:-.05em;color:#fff}
+#wip .whd h2 .wsur{color:#6f6c66;font-weight:500}
+#wip .wintro{margin:auto 0;padding:30px 0 32px;font-size:clamp(19px,1.6vw,22px);line-height:1.48;font-weight:400;letter-spacing:-.012em;color:#9b978f;text-wrap:pretty}
+#wip .wintro em{font-style:normal;color:#fff;font-weight:500}
+#wip .wintro p{margin:0}
+#wip .wintro p+p{margin-top:14px}
+#wip .wt{position:relative;color:#fff;cursor:default;outline:none;background:linear-gradient(var(--dim),var(--dim)) 0 100%/100% 1px no-repeat}
+#wip .wt:hover,#wip .wt:focus-visible{background-image:linear-gradient(var(--ink),var(--ink))}
+#wip .wtip{position:absolute;left:0;bottom:calc(100% + 10px);width:max-content;max-width:250px;padding:11px 13px;border-radius:11px;background:var(--card);
+  box-shadow:0 0 0 1px #ffffff14,0 18px 40px -12px #000;font-size:13px;line-height:1.45;letter-spacing:0;font-weight:400;color:var(--mid);
+  opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.75,.2,1);z-index:3}
+#wip .wtip b{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+#wip .wt:hover .wtip,#wip .wt:focus-visible .wtip{opacity:1;transform:none}
+#wip .wacts{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#wip .wbtn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 19px;border-radius:99px;box-sizing:border-box;white-space:nowrap;
+  font-size:14.5px;font-weight:600;text-decoration:none;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff26;transition:background .2s,box-shadow .2s,transform .15s}
+#wip .wbtn:hover{box-shadow:inset 0 0 0 1px #ffffff66}
+#wip .wbtn:active{transform:scale(.97)}
+#wip .wbtn.wpri{background:var(--ink);color:var(--bg);box-shadow:none}
+#wip .wbtn.wpri:hover{background:#fff}
+#wip .wbtn svg{width:16px;height:16px}
+#wip .wbtn.wpri svg{transition:transform .3s cubic-bezier(.2,.75,.2,1)}
+#wip .wbtn.wpri:hover svg{transform:translateY(2px)}
+#wip .wsoc{display:flex;gap:2px;margin-left:4px}
+#wip .wsoc a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--mid);transition:color .2s,background .2s}
+#wip .wsoc a:hover{color:var(--ink);background:#ffffff0d}
+#wip .wsoc svg{width:18px;height:18px}
+#wip .wft{margin-top:22px;padding-top:16px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mid)}
+#wip .wph{position:relative;margin:0;min-height:440px;background:#1d1b19}
+#wip .wph img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:70% 50%;animation:wimg 1.8s cubic-bezier(.2,.75,.2,1) .9s backwards}
+@keyframes wimg{from{transform:scale(1.14);filter:brightness(.15) saturate(0)}}
+#wip a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+html.wip-lock,html.wip-lock body{overflow:hidden}
+@media (max-width:860px){
+  #wip{place-items:end center;padding:10px}
+  #wip .wstage{max-width:560px}
+  #wip .wpanel{grid-template-columns:1fr;border-radius:20px}
+  #wip .wph{order:-1;min-height:0;aspect-ratio:5/2}
+  #wip .wph img{object-position:78% 38%}
+  #wip .wbody{padding:18px 18px 16px}
+  #wip .whd{flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px}
+  #wip .whd h2{font-size:25px}
+  #wip .wintro{padding:14px 0 18px;font-size:15.5px;line-height:1.45}
+  #wip .wintro p+p{margin-top:9px}
+  #wip .wtip{max-width:210px}
+  #wip .wbtn{height:42px;font-size:14px}
+  #wip .wsoc a{width:36px;height:36px}
+  #wip .wft{margin-top:14px;padding-top:12px;font-size:12.5px}
+}
+@media (max-width:480px){#wip .wbtn.wpri{flex:1;justify-content:center}#wip .wsoc{margin-left:0}#wip .whd span#wip-c{display:none}}
+@media (prefers-reduced-motion:reduce){#wip *{animation:none!important;transition:none!important}#wip .wblack,#wip .wline{display:none}}
+</style>
+<div id="wip" role="dialog" aria-modal="true" aria-labelledby="wip-h">
+  <div class="wveil" aria-hidden="true"></div>
+  <div class="wlamps" aria-hidden="true"></div>
+  <div class="wblack" aria-hidden="true"></div>
+  <div class="wstage">
+  <span class="wline" aria-hidden="true"></span>
+  <article class="wpanel">
+    <div class="wbody">
+      <header class="whd"><h2 id="wip-h">Manish <span class="wsur">Kumar Mandal</span></h2><span id="wip-c" class="wq" style="--i:0">Bengaluru</span></header>
+      <div class="wintro">
+        <p class="wq" style="--i:1"><em>Electronics engineer</em> by degree. I think <em>AI is the most valuable technology</em> of our time, and I want to build something meaningful with it.</p>
+        <p class="wq" style="--i:2">Won the <span class="wt" tabindex="0">Claude Hackathon<span class="wtip" role="tooltip"><b>Winner, Claude Hackathon</b>Bengaluru, 2026</span></span> in Bengaluru. Interned as an AI engineer at <span class="wt" tabindex="0">ABB<span class="wtip" role="tooltip"><b>AI Engineering Intern, ABB India</b>Built AI agents for an analytics workflow with teams in India and Sweden.</span></span>. One of India’s Youth Envoys to the <span class="wt" tabindex="0">UN’s ITU<span class="wtip" role="tooltip"><b>ITU Generation Connect Youth Envoy</b>One of three from India. ITU is the UN agency for digital technologies, based in Geneva.</span></span> in Geneva, 2026–30.</p>
+      </div>
+      <div class="wacts wq" style="--i:3">
+        <a class="wbtn wpri" href="ManishResume.pdf?v=2026-11-04" download="Manish-Kumar-Mandal-Resume.pdf" data-ev="resume">Download resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></a>
+        <a class="wbtn" href="mailto:connect.manishmandal@gmail.com" data-ev="email" id="wip-m"><span>Email</span></a>
+        <nav class="wsoc" aria-label="Profiles">
+            <a href="https://www.linkedin.com/in/man1shmandal" target="_blank" rel="noopener" data-ev="linkedin" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
+            <a href="https://github.com/Man1shMandal" target="_blank" rel="noopener" data-ev="github" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+            <a href="https://www.instagram.com/man1shmandal/" target="_blank" rel="noopener" data-ev="instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></svg></a>
+          </nav>
+      </div>
+      <div class="wft wq" style="--i:4">Still working on the website.</div>
+    </div>
+    <figure class="wph"><img src="assets/demo-day.jpg" width="1600" height="1066" alt="Manish demoing a build at a lectern while three friends watch and laugh"></figure>
+  </article>
+  </div>
+</div>
+<script>
+(()=>{
+  const M=document.querySelector('body>main'),H=document.documentElement;
+  H.classList.add('wip-lock');M&&(M.inert=true);
+  const c=document.getElementById('wip-c'),f=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true});
+  const t=()=>c.textContent='Bengaluru, '+f.format(new Date()).replace(/\s?([ap]m)/i,' $1').toLowerCase();t();setInterval(t,15000);
+  const m=document.getElementById('wip-m'),mv=m.firstElementChild;m.addEventListener('click',()=>{navigator.clipboard?.writeText('connect.manishmandal@gmail.com').then(()=>{mv.textContent='Copied';setTimeout(()=>mv.textContent='Email',1800)}).catch(()=>{})});
+
+  const W=document.getElementById('wip'),P=W.querySelector('.wpanel'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* name: letters rise in one by one */
+  const h=document.getElementById('wip-h');let d=0;
+  const split=node=>[...node.childNodes].forEach(n=>{if(n.nodeType===3){const frag=document.createDocumentFragment();
+    [...n.textContent].forEach(ch=>{if(ch===' '){frag.append(' ');return}const sp=document.createElement('span');sp.className='wch';sp.style.setProperty('--d',d++);sp.textContent=ch;frag.append(sp)});n.replaceWith(frag)}else split(n)});
+  h.setAttribute('aria-label',h.textContent);split(h);
+
+  /* skip the intro on any click or key */
+  const skip=()=>{W.getAnimations({subtree:true}).forEach(a=>{const n=a.animationName;if(n&&n!=='wbr')try{a.finish()}catch(e){}})};
+  const once=()=>{skip();removeEventListener('pointerdown',once,true);removeEventListener('keydown',once,true)};
+  addEventListener('pointerdown',once,true);addEventListener('keydown',once,true);
+  setTimeout(()=>{removeEventListener('pointerdown',once,true);removeEventListener('keydown',once,true)},3200);
+
+  /* work lights: three slow drifting lamps (+ one on the cursor) reveal the real site in colour */
+  const lamps=[[.000071,.000113,0,1.3,.17],[.000059,.000087,2.1,.4,.14],[.000083,.000067,4.2,2.6,.15]];
+  const place=t=>{const w=innerWidth,hh=innerHeight,m=Math.max(w,hh);
+    lamps.forEach(([a,b,p,q,rr],i)=>{W.style.setProperty('--x'+(i+1),(w*(.5+.46*Math.sin(t*a*3+p)))+'px');
+      W.style.setProperty('--y'+(i+1),(hh*(.5+.44*Math.sin(t*b*3+q)))+'px');W.style.setProperty('--r'+(i+1),(m*rr)+'px')})};
+  if(reduce)place(9e4);else{let last=0;const loop=t=>{if(t-last>33){place(t);last=t}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+
+  /* cursor: carries its own lamp + gentle panel tilt with sheen (fine pointers only) */
+  if(matchMedia('(pointer:fine)').matches&&!reduce){let raf=0,ev=null;
+    W.addEventListener('pointermove',e=>{ev=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
+      W.style.setProperty('--x4',ev.clientX+'px');W.style.setProperty('--y4',ev.clientY+'px');W.style.setProperty('--r4','230px');
+      const b=P.getBoundingClientRect(),nx=(ev.clientX-(b.left+b.width/2))/(innerWidth/2),ny=(ev.clientY-(b.top+b.height/2))/(innerHeight/2);
+      P.style.setProperty('--ry',(nx*3).toFixed(2)+'deg');P.style.setProperty('--rx',(-ny*3).toFixed(2)+'deg');
+      P.style.setProperty('--px',(ev.clientX-b.left)+'px');P.style.setProperty('--py',(ev.clientY-b.top)+'px');
+      P.style.setProperty('--sh',ev.clientX>b.left&&ev.clientX<b.right&&ev.clientY>b.top&&ev.clientY<b.bottom?1:0)})});
+    W.addEventListener('pointerleave',()=>{W.style.setProperty('--x4','-999px');P.style.setProperty('--rx','0deg');P.style.setProperty('--ry','0deg');P.style.setProperty('--sh',0)})}
+
+  function ping(ev){try{const d=JSON.stringify({ev,ref:document.referrer.slice(0,200),path:location.pathname});navigator.sendBeacon?navigator.sendBeacon('/api/notify',new Blob([d],{type:'application/json'})):fetch('/api/notify',{method:'POST',body:d,keepalive:true,headers:{'content-type':'application/json'}})}catch(e){}}
+  document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
+    const ev=a.dataset.ev||(a.hasAttribute('download')||/\.pdf/i.test(h)?'resume':h.startsWith('mailto:')?'email':/linkedin\./.test(h)?'linkedin':/github\.com/.test(h)?'github':/instagram\./.test(h)?'instagram':'');
+    if(ev)ping(ev)},true);
+})();
+</script>
+<!-- ═══ /WIP OVERLAY ═══ -->
 </body>
 </html>

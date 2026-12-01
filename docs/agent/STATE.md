@@ -44,3 +44,115 @@ side panel). All content lives in one CONTENT block in the script. Per-moment lo
 assets/logos/<name>.svg|png with monogram fallback (see assets/IMAGES.md). Résumé regenerated
 as ManishResume.pdf (one page, embedded Inter, HackerRank Orchestrated 215/~4,000 added).
 Pushed with user approval.
+
+2026-11-23: Reviewed the live site (desktop + phone) and scanned all builds in
+~/Desktop/PROJECTS and GitHub. No code changed. Agreed direction (pending user
+OK): recruiter-first homepage (calm hero, status line "open to AI internships now,
+full-time from 2027", 3 proof chips), 4 case studies (Critical Fair = Claude
+Hackathon win, Ghost Data audit = HackerRank Orchestrate, Sunaina = agentic TinyML
+inspection, Paytm AI Saathi), a "more builds" grid, experience + wins lists, the
+journey feed moved to /journey, og:image, content rendered without JS.
+Open questions: Saathi event/result; OK to show team photos/names from Critical
+Fair; ABB APEX stays text-only (internal material). Next: draft case-study copy.
+
+2026-11-23 (later): Drafted 4 case studies in content/work/ (critical-fair,
+ghost-data-audit, sunaina, paytm-ai-saathi) from each repo's README/docs/eval
+reports. Items marked [CHECK]/[NEED] await user confirmation. Not committed.
+Found: site says Critical Fair used "Claude Opus 5.5", code uses claude-opus-5.
+Next: user checks facts, then build homepage + /work pages + /journey.
+
+2026-11-23 (mockup): Built a visual mockup in preview/ (index.html, style.css,
+work/critical-fair.html) using real screenshots copied+compressed into
+assets/work/. Live index.html untouched. Served locally with
+`python3 -m http.server 4321` (preview/ at http://localhost:4321/preview/).
+Checked at 1440x900 and 375x812, no horizontal overflow. Not committed.
+Other 3 case pages and /journey not built yet; card links point to "#".
+
+2026-11-23 (full preview): preview/ now has all pages: index, journey, and
+work/{critical-fair,ghost-data-audit,sunaina,paytm-ai-saathi}.html, all linked.
+Every local link/image resolves; no horizontal overflow at 375px on any page;
+desktop checked at 1440x900. Live index.html still untouched; nothing committed.
+Still unconfirmed (shown on pages as written): roles per project, Opus 5 vs 5.5
+for Critical Fair, Saathi event/result, Sunaina start date (assumed Aug 2026).
+Next: user confirms facts → move preview/ to site root, add og:image, commit,
+push after explicit OK.
+
+2026-12-01: Added a "Something new is being built" WIP overlay at the end of
+index.html (self-contained block marked "WIP OVERLAY", delete it when the new
+site ships). Blurred glass over the live site, fake build ticker, Download
+résumé + Email (copies address) + LinkedIn/GitHub/Instagram, and a "Peek at the
+work in progress" button that hides it for the browser session. Added
+api/notify.js (Vercel function): résumé downloads, connect clicks and peeks on
+any page link send a phone push via ntfy.sh to the topic in env var NTFY_TOPIC
+(city/country from Vercel headers, device type, referrer; no IP). Without
+NTFY_TOPIC it silently does nothing. Checked locally at desktop and 375x812:
+overlay renders, page is inert behind it, peek works, beacons fire (501 locally
+because python http.server has no /api). Not committed or pushed.
+Same day, redesign at user request ("should not look vibe coded"): overlay is now
+an editorial poster, not a glass card. Instrument Serif headline "Pardon the dust,
+something new is coming." with a hand-drawn underline, mono top bar with live IST
+clock, film grain, warm-black veil (blur lives on .veil, not #wip, so the oversized
+grain layer doesn't make the overlay scroll). Solid off-white résumé button, text
+links for Email/LinkedIn/GitHub/Instagram, "Wander the old site anyway" in the footer.
+Checked at 1440x900 and 375x812: no scroll, no horizontal overflow.
+Added the user's demo photo (assets/demo-day.jpg, 1600px, no GPS/camera
+metadata; shows three other people) as a taped print, top right on desktop, above
+the headline on phones; greyscale, colour on hover; caption "Fig. 1 — Mid-demo /
+Bengaluru". Hidden on short desktop screens (<700px tall). Checked 1440x900,
+1024x768 (no overlap with headline or buttons) and 375x812 (overlay scrolls a little).
+Replaced again (user: "simple, like something is being built behind"): the live
+site stays visible and moving under a fine diagonal construction-net pattern
+(.net, 2px blur), with one plain paper notice bottom-left: "This site is being
+rebuilt.", a ruled list (Résumé PDF, Email, LinkedIn, GitHub, Instagram) and "Look
+around anyway". One typeface (Inter Tight), no accent colour, no photo.
+Then rebuilt as a centred profile card over the net (user: corner card looked
+primitive; also wants plain "Resume", never "Résumé"). Left: demo photo full-height.
+Badge removed (user disliked it): "Site under construction" is plain text in the
+panel's top line, plus a 5px yellow/black hazard stripe on the card's top edge. Right: manish.engineer +
+live Bengaluru time, name, intro "Electronics engineer by degree, AI builder by obsession."
+(user retired the "I build AI agents…" line),
+3 fact rows (Won / Interned / Selected: ITU Youth Envoy; user asked not to name Oreo), black pill "Download resume" + "Email"
+(copies address), LinkedIn/GitHub/Instagram icons, "Enter anyway". Stacks on
+phones (<820px). Overlay classes all prefixed w* to avoid site CSS leaks.
+Checked 1440x900, 1024x700, 375x812: no scroll or overflow.
+Latest (user: drop the stats row, "intro does the work", must look like an overlay
+with something being built behind): floating opaque panel (max 1000px, radius 18)
+over the live site, which is greyed and dimmed (.wveil), with a faint grid and an SVG
+layer (#wip-w) that traces the real site's element boxes in waves: rect stroke
+draw-in, some X placeholders, "tag W×H" labels, then fades and repeats. Panel: name +
+live time, intro "Electronics engineer by degree. I believe AI is the most important
+technology of our time, and I want to build something meaningful with it. Winner of
+the Claude Hackathon in Bengaluru, AI engineering intern at ABB, and representing
+India at the UN's ITU until 2030." (hover details on the three names), Download
+resume / Email / icons, footer "New site in progress"; photo on the right (on top on
+phones). No way into the old site. Checked 1440x900 and the 634px pane; no console errors.
+Final polish: intro has no bold, one colour; ITU line now "representing India at
+the UN's ITU in Geneva, Switzerland, until 2030". Footer is a casual line: "Still
+building the new site. It's going to tell the whole story, soon." (no blinking dot).
+Cool factor for mouse users: panel tilts up to 3deg toward the cursor with a soft
+sheen, and a brighter grid spotlight follows the cursor over the background.
+Checked 1440x900, 375x812 (fits, no overflow); no console errors.
+Then: name is a large two-tone heading ("Manish" white, "Kumar Mandal" grey) with
+the Bengaluru time under it; intro base text dimmer with "Electronics engineer" and
+"AI is the most important technology" in white 500; footer line now "Tearing this
+site down to build it right. The full story lands soon." Checked 1440x900 and 375x812.
+Then: intro split into two paragraphs: belief ("Electronics engineer by degree. I
+think AI is the most important technology of our time, and I want to build something
+meaningful with it.") and proof ("Won the Claude Hackathon in Bengaluru. AI engineering
+intern at ABB. One of India's Youth Envoys to the UN's ITU in Geneva, 2026–30.").
+Footer (user's words): "Still working on the website. The full version is out by the
+end of the month." Update or remove it after December 2026. Phones (<860px): compact
+bottom sheet (5:2 photo strip, smaller type, 10px margin), about 65% of a 375x812 screen,
+so the build effect shows above it. Checked 1440x900 and 375x812.
+Then: "AI is the most valuable technology"; ABB in past tense ("Interned as an AI
+engineer at ABB.", internship is over); footer is just "Still working on the website."
+Background and intro sequence (user: background felt fake; wanted a cool loading
+sequence): wireframes/labels/grid removed. The live site now sits dark and grey
+(.wveil, masked) and three slow "work lights" (plus one on the cursor) drift over it,
+cutting soft holes in the veil so the real site shows in colour, with a faint warm
+glow (.wlamps). Opening sequence about 2.6s: black screen, a 1px line of light draws
+across, panel opens from it vertically (clip-path), photo wipes in from dark, name
+letters rise and unblur, then intro, buttons and footer; black fades to reveal the
+lights. Any click or key in the first 3s skips it; reduced motion shows the end state.
+Note: the in-app Browser pane throttles animations, so check timing in a real browser.
+Next: user picks an ntfy topic, sets NTFY_TOPIC in Vercel, then push.
