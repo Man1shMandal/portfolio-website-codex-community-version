@@ -183,3 +183,7 @@ held sideways (two columns, compact). Touch screens get motion: idle sway, lean 
 finger, and device tilt where the browser allows it without a permission prompt. The intro
 stays two paragraphs with a larger lead, a shorter line length and more line spacing.
 Checked at 1280x800, 844x390 and 375x812 in the pane; no JS errors.
+Later: the Email button is replaced by a visible address line (mail icon, mailto link,
+small Copy button that copies and sends the email alert). On upright phones the old site
+slowly scrolls behind the overlay (about 45px/s, pausing at each end) and the year rail
+sits at the top so it stays visible; the veil is a little lighter there.
