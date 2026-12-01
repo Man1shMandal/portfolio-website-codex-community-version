@@ -255,7 +255,7 @@ footer{margin-top:90px;display:flex;justify-content:space-between;gap:10px;font-
    ════════════════════════════════════════════════════════════ */
 const ME={
   name:'Manish Kumar Mandal',handle:'@man1shmandal',
-  email:'connect.manishmandal@gmail.com',resume:'ManishResume.pdf?v=2026-11-04',
+  email:'connect.manishmandal@gmail.com',resume:'ManishResume.pdf?v=2026-12-01',
   github:'https://github.com/Man1shMandal',linkedin:'https://www.linkedin.com/in/man1shmandal',instagram:'https://www.instagram.com/man1shmandal/',
   oreo:'https://oreo.manish.engineer',born:'2004-01-22T22:20:00+05:30'
 };
@@ -478,6 +478,8 @@ document.querySelectorAll('.mail').forEach(a=>a.addEventListener('click',()=>{na
 @keyframes wimg{from{transform:scale(1.14);filter:brightness(.15) saturate(0)}}
 #wip a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 html.wip-lock,html.wip-lock body{overflow:hidden}
+/* keep the old hero card from peeking out behind the panel */
+html.wip-lock .hero .center{visibility:hidden}
 @media (max-width:860px){
   #wip{place-items:end center;padding:10px}
   #wip .wstage{max-width:560px}
@@ -511,7 +513,7 @@ html.wip-lock,html.wip-lock body{overflow:hidden}
         <p class="wq" style="--i:2">Won the <span class="wt" tabindex="0">Claude Hackathon<span class="wtip" role="tooltip"><b>Winner, Claude Hackathon</b>Bengaluru, 2026</span></span> in Bengaluru. Interned as an AI engineer at <span class="wt" tabindex="0">ABB<span class="wtip" role="tooltip"><b>AI Engineering Intern, ABB India</b>Built AI agents for an analytics workflow with teams in India and Sweden.</span></span>. One of India’s Youth Envoys to the <span class="wt" tabindex="0">UN’s ITU<span class="wtip" role="tooltip"><b>ITU Generation Connect Youth Envoy</b>One of three from India. ITU is the UN agency for digital technologies, based in Geneva.</span></span> in Geneva, 2026–30.</p>
       </div>
       <div class="wacts wq" style="--i:3">
-        <a class="wbtn wpri" href="ManishResume.pdf?v=2026-11-04" download="Manish-Kumar-Mandal-Resume.pdf" data-ev="resume">Download resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></a>
+        <a class="wbtn wpri" href="ManishResume.pdf?v=2026-12-01" download="Manish-Kumar-Mandal-Resume.pdf" data-ev="resume">Download resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></a>
         <a class="wbtn" href="mailto:connect.manishmandal@gmail.com" data-ev="email" id="wip-m"><span>Email</span></a>
         <nav class="wsoc" aria-label="Profiles">
             <a href="https://www.linkedin.com/in/man1shmandal" target="_blank" rel="noopener" data-ev="linkedin" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>

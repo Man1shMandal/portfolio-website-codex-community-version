@@ -164,3 +164,6 @@ alerts are sent). Remaining: user sets NTFY_TOPIC in Vercel and subscribes in th
 app; remove the WIP OVERLAY block in index.html when the new site ships.
 NTFY_TOPIC was added in the Vercel dashboard by the user (value kept out of the repo;
 it lives only in Vercel and the user's ntfy app). Redeployed by pushing this note.
+Resume replaced with the user's new one-page PDF (from Desktop, Manish_Kumar_Mandal_Resume.pdf)
+at ManishResume.pdf; links now ?v=2026-12-01. While the overlay is up, the old hero
+centre card is hidden (it peeked out above the panel as a grey ghost card, esp. on phones).
