@@ -191,3 +191,6 @@ Later: on phones the panel is centred (not a bottom sheet) and tilts with the ph
 (counter-rotates up to 6deg, smoothed, baseline slowly re-centres to how it's held). iPhones
 ask for motion access on the first tap (iOS requires it); until then it sways on its own.
 Gyro mapping was checked with simulated events in the pane, not on a real phone.
+Later: favicon is the word "Hey" on a dark tile (no emoji). Tapping the site behind the
+overlay (after the intro) ripples at the tap, shakes the panel and swaps the footer line
+for one of six cheeky lines for ~2.6s, then back to "Still working on the website."

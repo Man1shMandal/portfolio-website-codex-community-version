@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://www.manish.engineer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.manish.engineer">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%91%8B%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0c'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Inter,Helvetica,Arial,sans-serif' font-size='24' font-weight='700' letter-spacing='-1' fill='%23efede8'%3EHey%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Manish Kumar Mandal","url":"https://www.manish.engineer","jobTitle":"AI Agent Engineer","email":"mailto:connect.manishmandal@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"alumniOf":"BMS College of Engineering","sameAs":["https://github.com/Man1shMandal","https://www.linkedin.com/in/man1shmandal","https://www.instagram.com/man1shmandal/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -485,6 +485,13 @@ document.querySelectorAll('.mail').forEach(a=>a.addEventListener('click',()=>{na
 #wip .wph{position:relative;margin:0;min-height:440px;background:#1d1b19}
 #wip .wph img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:30% 62%;animation:wimg 1.8s cubic-bezier(.2,.75,.2,1) .9s backwards}
 @keyframes wimg{from{transform:scale(1.14);filter:brightness(.15) saturate(0)}}
+#wip .wft span{display:inline-block;transition:color .25s}
+#wip .wft.on span{color:var(--ink);animation:wjoke .5s cubic-bezier(.2,.75,.2,1)}
+@keyframes wjoke{0%{opacity:0;transform:translateY(6px);filter:blur(3px)}}
+#wip .wstage.nope{animation:wnope .55s cubic-bezier(.36,.07,.19,.97)}
+@keyframes wnope{15%{transform:translateX(-9px) rotate(-.6deg)}35%{transform:translateX(8px) rotate(.5deg)}55%{transform:translateX(-5px)}75%{transform:translateX(3px)}100%{transform:none}}
+#wip .wrip{position:fixed;z-index:6;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1.5px #ffffffb0;animation:wrip .7s cubic-bezier(.2,.75,.2,1) forwards}
+@keyframes wrip{to{transform:scale(7);opacity:0}}
 #wip a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 html.wip-lock,html.wip-lock body{overflow:hidden}
 /* keep the old hero card from peeking out behind the panel */
@@ -558,7 +565,7 @@ html.wip-lock .hero .center{visibility:hidden}
         <a href="mailto:connect.manishmandal@gmail.com" data-ev="email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 5.5 8-5.5"/></svg><span>connect.manishmandal@gmail.com</span></a>
         <button type="button" id="wip-m" aria-label="Copy email address">Copy</button>
       </div>
-      <div class="wft wq" style="--i:4">Still working on the website.</div>
+      <div class="wft wq" style="--i:4"><span id="wip-f">Still working on the website.</span></div>
     </div>
     <figure class="wph"><img src="assets/demo-day.jpg" width="1600" height="1066" alt="Manish demoing a build at a lectern while three friends watch and laugh"></figure>
   </article>
@@ -646,6 +653,15 @@ html.wip-lock .hero .center{visibility:hidden}
       P.style.setProperty('--px',(sx-b.left)+'px');P.style.setProperty('--py',(sy-b.top)+'px');P.style.setProperty('--sh',.9);
       requestAnimationFrame(sway)};
     setTimeout(()=>requestAnimationFrame(sway),2600)}
+
+  /* tapping the unfinished site behind: the panel shakes its head and the footer gets cheeky */
+  const jokes=['Not yet. Still building it.','Hands off, the paint’s still wet.','Nice try. It’s not ready yet.','That part’s still under construction.','Patience. The good stuff’s coming.','Still building. Promise.'];
+  const F=document.getElementById('wip-f'),FT=F.parentNode,ST=W.querySelector('.wstage');let jk=0,jt=0,born=performance.now();
+  W.addEventListener('click',e=>{if(e.target.closest('.wpanel')||performance.now()-born<3300)return;
+    const rp=document.createElement('span');rp.className='wrip';rp.style.left=e.clientX+'px';rp.style.top=e.clientY+'px';W.append(rp);setTimeout(()=>rp.remove(),750);
+    if(!reduce){ST.classList.remove('nope');void ST.offsetWidth;ST.classList.add('nope')}
+    F.textContent=jokes[jk++%jokes.length];FT.classList.remove('on');void FT.offsetWidth;FT.classList.add('on');
+    clearTimeout(jt);jt=setTimeout(()=>{F.textContent='Still working on the website.';FT.classList.remove('on')},2600)});
 
   function ping(ev){try{const d=JSON.stringify({ev,ref:document.referrer.slice(0,200),path:location.pathname});navigator.sendBeacon?navigator.sendBeacon('/api/notify',new Blob([d],{type:'application/json'})):fetch('/api/notify',{method:'POST',body:d,keepalive:true,headers:{'content-type':'application/json'}})}catch(e){}}
   document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
