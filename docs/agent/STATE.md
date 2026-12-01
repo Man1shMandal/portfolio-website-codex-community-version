@@ -175,3 +175,11 @@ plain `vercel --prod` from the working folder uploads untracked files (the video
 preview/, .claude/). Checked: bogus event -> 400, test "resume" event -> ntfy got the
 message. The alert label now says "Resume" (the header strips non-ASCII, so "Résumé"
 showed as "Rsum"). Deploy future changes by pushing to main, not with `vercel` from here.
+
+2026-12-02 (overlay polish): Tab title is now "Hey" with a waving-hand icon (og:title still
+has the full name). On wide screens JS sizes the photo column to ~4:3 of the panel height
+so the whole group is in frame; the stacked phone photo is 2:1. Added a layout for phones
+held sideways (two columns, compact). Touch screens get motion: idle sway, lean toward the
+finger, and device tilt where the browser allows it without a permission prompt. The intro
+stays two paragraphs with a larger lead, a shorter line length and more line spacing.
+Checked at 1280x800, 844x390 and 375x812 in the pane; no JS errors.
