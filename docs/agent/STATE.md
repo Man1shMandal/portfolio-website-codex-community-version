@@ -187,3 +187,7 @@ Later: the Email button is replaced by a visible address line (mail icon, mailto
 small Copy button that copies and sends the email alert). On upright phones the old site
 slowly scrolls behind the overlay (about 45px/s, pausing at each end) and the year rail
 sits at the top so it stays visible; the veil is a little lighter there.
+Later: on phones the panel is centred (not a bottom sheet) and tilts with the phone's gyro
+(counter-rotates up to 6deg, smoothed, baseline slowly re-centres to how it's held). iPhones
+ask for motion access on the first tap (iOS requires it); until then it sways on its own.
+Gyro mapping was checked with simulated events in the pane, not on a real phone.

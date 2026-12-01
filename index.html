@@ -490,7 +490,7 @@ html.wip-lock,html.wip-lock body{overflow:hidden}
 /* keep the old hero card from peeking out behind the panel */
 html.wip-lock .hero .center{visibility:hidden}
 @media (max-width:1024px){
-  #wip{place-items:end center;padding:10px}
+  #wip{place-items:center;padding:14px}
   #wip .wstage{max-width:560px}
   #wip .wpanel{grid-template-columns:1fr;border-radius:20px}
   #wip .wph{order:-1;min-height:0;aspect-ratio:2/1}
@@ -619,23 +619,30 @@ html.wip-lock .hero .center{visibility:hidden}
       requestAnimationFrame(roll)};
     setTimeout(()=>requestAnimationFrame(roll),3000)}
 
-  /* touch screens: the panel floats and sways on its own, leans toward your finger,
-     and follows the phone's tilt where the browser allows it */
+  /* touch screens: the panel follows how you hold the phone (gyro), leans toward your finger,
+     and sways gently on its own until motion data arrives. iPhones ask for motion access on the first tap. */
   if(!matchMedia('(pointer:fine)').matches&&!reduce){
-    let touch=null,tilt=null,last=0;const cl=v=>Math.max(-1,Math.min(1,v));
+    P.style.transition='none';
+    let touch=null,raw=null,base=null,lastMove=0;const cl=v=>Math.max(-1,Math.min(1,v)),cur=[0,0];
     const at=e=>{const p=e.touches[0];if(p)touch=[p.clientX,p.clientY]};
     W.addEventListener('touchstart',at,{passive:true});W.addEventListener('touchmove',at,{passive:true});
     W.addEventListener('touchend',()=>{touch=null;W.style.setProperty('--x4','-999px')},{passive:true});
-    addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tilt=[cl(e.gamma/25),cl((e.beta-50)/25)]});
-    const sway=t=>{if(t-last<33)return requestAnimationFrame(sway);last=t;
-      const b=P.getBoundingClientRect();let nx,ny,sx,sy;
-      if(touch){[sx,sy]=touch;nx=cl((sx-(b.left+b.width/2))/(b.width/2));ny=cl((sy-(b.top+b.height/2))/(b.height/2));
+    const onTilt=e=>{if(e.gamma==null||e.beta==null)return;raw=[e.gamma,e.beta];lastMove=performance.now();
+      if(!base)base=[...raw];else{base[0]+=(raw[0]-base[0])*.004;base[1]+=(raw[1]-base[1])*.004}};
+    const DOE=window.DeviceOrientationEvent;
+    if(DOE&&typeof DOE.requestPermission==='function'){
+      const ask=()=>{removeEventListener('touchend',ask,true);DOE.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',onTilt)}).catch(()=>{})};
+      addEventListener('touchend',ask,true)}
+    else addEventListener('deviceorientation',onTilt);
+    const sway=t=>{const b=P.getBoundingClientRect();let tx,ty,sx,sy;
+      if(touch){[sx,sy]=touch;tx=cl((sx-(b.left+b.width/2))/(b.width/2));ty=cl((sy-(b.top+b.height/2))/(b.height/2));
         W.style.setProperty('--x4',sx+'px');W.style.setProperty('--y4',sy+'px');W.style.setProperty('--r4','190px')}
-      else if(tilt){[nx,ny]=tilt}
-      else{nx=Math.sin(t/2300)*.75;ny=Math.sin(t/3100+1)*.6}
-      if(!touch){sx=b.left+b.width*(.5+nx*.5);sy=b.top+b.height*(.5+ny*.5)}
-      P.style.setProperty('--ry',(nx*4).toFixed(2)+'deg');P.style.setProperty('--rx',(-ny*4).toFixed(2)+'deg');
-      P.style.setProperty('--px',(sx-b.left)+'px');P.style.setProperty('--py',(sy-b.top)+'px');P.style.setProperty('--sh',.85);
+      else if(raw&&base&&t-lastMove<4000){tx=cl((base[0]-raw[0])/14);ty=cl((base[1]-raw[1])/14)}
+      else{tx=Math.sin(t/2300)*.7;ty=Math.sin(t/3100+1)*.55}
+      cur[0]+=(tx-cur[0])*.09;cur[1]+=(ty-cur[1])*.09;
+      if(!touch){sx=b.left+b.width*(.5+cur[0]*.6);sy=b.top+b.height*(.5+cur[1]*.6)}
+      P.style.setProperty('--ry',(cur[0]*6).toFixed(2)+'deg');P.style.setProperty('--rx',(-cur[1]*6).toFixed(2)+'deg');
+      P.style.setProperty('--px',(sx-b.left)+'px');P.style.setProperty('--py',(sy-b.top)+'px');P.style.setProperty('--sh',.9);
       requestAnimationFrame(sway)};
     setTimeout(()=>requestAnimationFrame(sway),2600)}
 
