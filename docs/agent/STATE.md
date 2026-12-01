@@ -156,3 +156,11 @@ letters rise and unblur, then intro, buttons and footer; black fades to reveal t
 lights. Any click or key in the first 3s skips it; reduced motion shows the end state.
 Note: the in-app Browser pane throttles animations, so check timing in a real browser.
 Next: user picks an ntfy topic, sets NTFY_TOPIC in Vercel, then push.
+
+2026-12-01 (deploy): Pushed fea9bfc to main with user approval. Vercel deployed it;
+www.manish.engineer serves the overlay (200), assets/demo-day.jpg and the resume PDF
+load, and POST /api/notify returns 204 (function live, NTFY_TOPIC not set yet, so no
+alerts are sent). Remaining: user sets NTFY_TOPIC in Vercel and subscribes in the ntfy
+app; remove the WIP OVERLAY block in index.html when the new site ships.
+NTFY_TOPIC was added in the Vercel dashboard by the user (value kept out of the repo;
+it lives only in Vercel and the user's ntfy app). Redeployed by pushing this note.
