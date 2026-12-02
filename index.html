@@ -12,7 +12,6 @@
 <meta property="og:url" content="https://www.manish.engineer">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.manish.engineer">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Manish Kumar Mandal","url":"https://www.manish.engineer","jobTitle":"AI Agent Engineer","email":"mailto:connect.manishmandal@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"alumniOf":"BMS College of Engineering","sameAs":["https://github.com/Man1shMandal","https://www.linkedin.com/in/man1shmandal","https://www.instagram.com/man1shmandal/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -193,8 +192,10 @@ footer{margin-top:90px;display:flex;justify-content:space-between;gap:10px;font-
 @media (max-width:1060px){.journey{grid-template-columns:minmax(0,640px)}.side{position:static;padding-top:0}}
 @media (max-width:760px),(max-aspect-ratio:1/1){
   :root{--rail:0px}
-  .rail{top:auto;bottom:max(14px,env(safe-area-inset-bottom));left:50%;right:auto;width:auto;height:auto;transform:translateX(-50%);flex-direction:row;gap:2px;padding:5px;border-radius:999px;background:#17151fe0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px var(--gl),0 14px 34px -14px #000}
-  .rail a,.rail a.on{font-size:13px;padding:7px 11px;border-radius:999px}.rail a.on{background:#fff;color:#0a0812}.rail a i{display:none}
+  /* phones: the desktop rail laid sideways - plain years, current one larger, fill line underneath */
+  .rail{top:auto;bottom:max(12px,env(safe-area-inset-bottom));left:0;right:0;width:auto;height:auto;flex-direction:row;justify-content:center;align-items:baseline;gap:clamp(10px,4.4vw,20px);padding:0 16px}
+  .rail:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-34px;bottom:calc(-1 * max(12px,env(safe-area-inset-bottom)));background:linear-gradient(#05050700,#050507e6 60%);pointer-events:none}
+  .rail a i{left:0;right:0;top:auto;bottom:0;width:auto;height:2px}.rail a i:after{width:var(--p,0%);height:100%}
   .hero{min-height:0}.card3d{height:min(30vh,280px)}.float{right:-30%}
   .hero h1{font-size:clamp(30px,8.6vw,44px)}.hero h1 br{display:none}.meta .w2{display:none}
   .act{flex-wrap:wrap;gap:8px}.btn{height:48px;padding:0 18px 0 7px;flex:1 1 100%;justify-content:center;max-width:340px}.btn2{height:46px;padding:0 16px}.ic{width:46px;height:46px}.ic:after{display:none}.toast{bottom:84px}
