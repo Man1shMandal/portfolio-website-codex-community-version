@@ -631,25 +631,17 @@ html.wip-lock .hero .center{visibility:hidden}
       requestAnimationFrame(roll)};
     setTimeout(()=>requestAnimationFrame(roll),3000)}
 
-  /* touch screens: the panel follows how you hold the phone (gyro), leans toward your finger,
-     and sways gently on its own until motion data arrives. iPhones ask for motion access on the first tap. */
+  /* touch screens: the panel sways gently on its own and leans toward your finger.
+     No motion sensors, so no permission prompt on any phone. */
   if(!matchMedia('(pointer:fine)').matches&&!reduce){
     P.style.transition='none';
-    let touch=null,raw=null,base=null,lastMove=0;const cl=v=>Math.max(-1,Math.min(1,v)),cur=[0,0];
+    let touch=null;const cl=v=>Math.max(-1,Math.min(1,v)),cur=[0,0];
     const at=e=>{const p=e.touches[0];if(p)touch=[p.clientX,p.clientY]};
     W.addEventListener('touchstart',at,{passive:true});W.addEventListener('touchmove',at,{passive:true});
     W.addEventListener('touchend',()=>{touch=null;W.style.setProperty('--x4','-999px')},{passive:true});
-    const onTilt=e=>{if(e.gamma==null||e.beta==null)return;raw=[e.gamma,e.beta];lastMove=performance.now();
-      if(!base)base=[...raw];else{base[0]+=(raw[0]-base[0])*.004;base[1]+=(raw[1]-base[1])*.004}};
-    const DOE=window.DeviceOrientationEvent;
-    if(DOE&&typeof DOE.requestPermission==='function'){
-      const ask=()=>{removeEventListener('touchend',ask,true);DOE.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',onTilt)}).catch(()=>{})};
-      addEventListener('touchend',ask,true)}
-    else addEventListener('deviceorientation',onTilt);
     const sway=t=>{const b=P.getBoundingClientRect();let tx,ty,sx,sy;
       if(touch){[sx,sy]=touch;tx=cl((sx-(b.left+b.width/2))/(b.width/2));ty=cl((sy-(b.top+b.height/2))/(b.height/2));
         W.style.setProperty('--x4',sx+'px');W.style.setProperty('--y4',sy+'px');W.style.setProperty('--r4','190px')}
-      else if(raw&&base&&t-lastMove<4000){tx=cl((base[0]-raw[0])/14);ty=cl((base[1]-raw[1])/14)}
       else{tx=Math.sin(t/2300)*.7;ty=Math.sin(t/3100+1)*.55}
       cur[0]+=(tx-cur[0])*.09;cur[1]+=(ty-cur[1])*.09;
       if(!touch){sx=b.left+b.width*(.5+cur[0]*.6);sy=b.top+b.height*(.5+cur[1]*.6)}
