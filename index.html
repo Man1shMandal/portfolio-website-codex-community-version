@@ -256,32 +256,35 @@ footer{margin-top:90px;display:flex;justify-content:space-between;gap:10px;font-
    ════════════════════════════════════════════════════════════ */
 const ME={
   name:'Manish Kumar Mandal',handle:'@man1shmandal',
-  email:'connect.manishmandal@gmail.com',resume:'ManishResume.pdf?v=2026-12-01',
+  email:'connect.manishmandal@gmail.com',resume:'ManishResume.pdf?v=2026-12-09',
   github:'https://github.com/Man1shMandal',linkedin:'https://www.linkedin.com/in/man1shmandal',instagram:'https://www.instagram.com/man1shmandal/',
   oreo:'https://oreo.manish.engineer',born:'2004-01-22T22:20:00+05:30'
 };
 // year, date label, text, badge, media, links, tag, flags {pin, sm}
 const POSTS=[
  {y:2026,d:'Oct 2026',pin:1,t:'Building <strong>Oreo</strong>, a conversational AI agent with streamed replies, file attachments, saved chats and cited web research.',b:['Building now','g'],m:{k:'link',v:'oreo',h:'#4b3478',dom:'oreo.manish.engineer',title:'Oreo · conversational AI agent'},l:[['Try Oreo ↗','oreo']],tag:'Project'},
- {y:2026,d:'2026',t:'<em>215th out of ~4,000</em> participants in HackerRank’s Orchestrated hackathon.',b:['🏆 Top 6%'],m:{k:'brand',logo:'hackerrank',mono:'HR',n:'HackerRank',s:'Orchestrated hackathon · 215 / ~4,000',h:'#4a2d8a'},tag:'Hackathon'},
- {y:2026,d:'Sep 2026',t:'We won the <strong>Claude Hackathon, Bengaluru</strong> with an AI agent for engineering drawing documentation. Built on <strong>Claude Opus 5.5</strong>, it generated balloon drawings and data sheets in seconds; the team estimated the manual work at weeks.',b:['🏆 Winner'],m:{k:'brand',logo:'claude-hackathon',mono:'CH',n:'Claude Hackathon, Bengaluru',s:'Winner · AI agent for engineering drawing documentation',h:'#3b2a74',photo:'claude-hackathon'},tag:'Hackathon'},
- {y:2026,d:'Aug 2026',t:'Selected as an <strong>ITU Generation Connect Youth Envoy</strong>, one of three Sanchar Mitras from India for the 2026–2030 cohort.',m:{k:'brand',logo:'itu',mono:'ITU',n:'International Telecommunication Union',s:'Generation Connect Youth Envoy · 2026 — 2030',h:'#2a3a7a'},tag:'Role'},
- {y:2026,d:'Aug 2026',t:'Started exploring <strong>TinyML on an ESP32S3</strong>: detecting anomalies in industrial sensor signals within tight compute limits.',b:['In progress','g'],m:{k:'svg',v:'sig',h:'#2c2f66',shot:'tinyml'},tag:'Project'},
- {y:2026,d:'Feb 2026',t:'Prototyped <strong>Circuit Rachna AI</strong>, an agent that turns supported circuit requests into diagrams and simulation results, starting with a CMOS inverter flow in ngspice.',m:{k:'svg',v:'wave',h:'#3a2a6e',shot:'circuit-rachna'},tag:'Project'},
- {y:2025,d:'Dec 2025',t:'Joined <strong>ABB India</strong> as an AI Engineering Intern, building AI agents for an analytics workflow prototype with teams in India and Sweden.',m:{k:'brand',logo:'abb',mono:'ABB',n:'ABB India · Data & Analytics',s:'AI Engineering Intern · Dec 2025 — Mar 2026',h:'#3a2b5e'},tag:'Internship'},
+ {y:2026,d:'Oct 2026',t:'Ranked <em>215 of 4,000+</em> in <strong>HackerRank Orchestrate</strong> with a data-deletion audit agent, backed by 100 unit tests.',b:['🏆 Top 6%'],m:{k:'brand',logo:'hackerrank',mono:'HR',n:'HackerRank',s:'Orchestrate · 215 / 4,000+',h:'#4a2d8a'},tag:'Hackathon'},
+ {y:2026,d:'Sep 2026',t:'We won the <strong>Claude Hackathon, Bengaluru</strong> with <strong>Critical FAIR</strong>: it turns engineering drawings into AS9102 FAIR inspection reports in under a minute, work estimated at weeks by hand. OCR and OpenCV place every balloon pixel-exact; Claude vision reads the drawing.',b:['🏆 Winner'],m:{k:'brand',logo:'claude-hackathon',mono:'CH',n:'Claude Hackathon, Bengaluru',s:'Winner · Critical FAIR, automated CAD inspection reports',h:'#3b2a74',photo:'claude-hackathon'},tag:'Hackathon'},
+ {y:2026,d:'Aug 2026',t:'Selected as an <strong>ITU Generation Connect Youth Envoy</strong>, representing India in Geneva: one of 3 Indians among 184 envoys from 61 countries, nominated by DoT.',m:{k:'brand',logo:'itu',mono:'ITU',n:'International Telecommunication Union',s:'Generation Connect Youth Envoy · 2026 — 2030',h:'#2a3a7a'},tag:'Role'},
+ {y:2026,d:'Aug 2026',t:'Started <strong>Project Sunaina</strong>, self-configuring visual inspection on an ESP32-S3. An on-device LLM agent sets up each new product, and a ~2 KB int8 anomaly model learns from just 2 good parts: no cloud, no GPU, TinyML stack written from scratch on FreeRTOS.',b:['In progress','g'],m:{k:'svg',v:'sig',h:'#2c2f66',shot:'tinyml'},tag:'Project'},
+ {y:2026,d:'Feb 2026',t:'Built <strong>Circuit Rachna</strong>: plain-English circuit requests in, SPICE netlist, schematic, ngspice simulation and waveform metrics out. The model picks from validated templates instead of writing SPICE itself, so results stay reliable.',m:{k:'svg',v:'wave',h:'#3a2a6e',shot:'circuit-rachna'},tag:'Project'},
+ {y:2025,d:'Dec 2025',t:'Joined <strong>ABB India</strong> as an AI Engineering Intern, building multi-agent systems and their orchestration for <strong>APEX</strong>, ABB’s in-house AI initiative, with a team across India and Sweden.',m:{k:'brand',logo:'abb',mono:'ABB',n:'ABB India',s:'AI Engineering Intern · Dec 2025 — Mar 2026',h:'#3a2b5e'},tag:'Internship'},
  {y:2025,d:'Jun 2025',t:'One of <em>100 participants from across India</em> at the IISc EE Summer School.',m:{k:'brand',logo:'iisc',mono:'IISc',n:'Indian Institute of Science, Bengaluru',s:'EE Summer School · Jun — Jul 2025',h:'#33306e'},tag:'Programme'},
  {y:2025,d:'May 2025',sm:1,logo:'mednxt',mono:'MX',t:'Won <strong>MEDNXT</strong> with a sensor-enabled healthcare kiosk.',b:['🏆 Winner']},
  {y:2024,d:'Dec 2024',sm:1,logo:'ieee',mono:'IEEE',t:'<strong>Technical Lead</strong>, IEEE BMSCE · 17+ technical events led.'},
- {y:2024,d:'Nov 2024',t:'Joined the <strong>Department of Telecommunications</strong> as a Sanchar Mitra Intern, helping define the stolen-phone reporting flow on Sanchar Saathi.',m:{k:'brand',logo:'dot',mono:'DoT',n:'Department of Telecommunications',s:'Sanchar Mitra Intern · Nov 2024 — May 2025',h:'#2d3366'},tag:'Internship'},
+ {y:2024,d:'Nov 2024',t:'Joined the <strong>Department of Telecommunications</strong> as a Sanchar Mitra Intern in the Sanchar Saathi programme, troubleshooting DoT’s 5G testbed and supporting 20+ technology awareness programmes.',m:{k:'brand',logo:'dot',mono:'DoT',n:'Department of Telecommunications',s:'Sanchar Mitra Intern · Nov 2024 — May 2025',h:'#2d3366'},tag:'Internship'},
+ {y:2024,d:'2024',sm:1,mono:'IoT',t:'Started <strong>freelancing</strong> in embedded & IoT · 20+ paid projects.'},
  {y:2024,d:'Jul 2024',sm:1,logo:'pentagram',mono:'PS',t:'2nd place at <strong>Digital Digits</strong>, Pentagram Society.',b:['🥈 2nd place']},
  {y:2024,d:'Apr 2024',sm:1,logo:'gradient',mono:'GA',t:'Won an AI agent competition at <strong>Gradient AI Week</strong>.',b:['🏆 1st place']},
- {y:2023,d:'2023',t:'Started a B.E. in Electronics & Communication at <strong>BMS College of Engineering</strong>.',m:{k:'brand',logo:'bmsce',mono:'BMS',n:'BMS College of Engineering',s:'B.E. Electronics & Communication · 2023 — 2027',h:'#2a2a4a'},tag:'Education'},
+ {y:2023,d:'2023',t:'Started a B.E. in Electronics & Communication at <strong>BMS College of Engineering</strong>.',m:{k:'brand',logo:'bmsce',mono:'BMS',n:'BMS College of Engineering',s:'B.E. Electronics & Communication · 2023 — 2027 · SGPA 9.0',h:'#2a2a4a'},tag:'Education'},
+ {y:2023,d:'2023',sm:1,mono:'₹',t:'<strong>BMSCE Sponsorship Team</strong> · raised ₹3 lakh in 2 years.'},
+ {y:2022,d:'2022',sm:1,mono:'OC',t:'Founded the <strong>Opportunities Community</strong> · now 5,000+ students.'},
  {y:2004,d:'22 Jan 2004 · 10:20 pm',t:'Hello, world. 👋',b:['Day one','g'],m:{k:'alive'},tag:'Born'}
 ];
-const YEARS={2026:'Agents, a hackathon win and the ITU',2025:'Industry and research',2024:'Leading and first wins',2023:'Engineering begins',2004:'Where it all started'};
-const NOW=['Building Oreo','TinyML on an ESP32S3','ITU Youth Envoy, India','B.E. ECE at BMSCE, 2023 — 2027'];
-const HIGHLIGHTS=['Winner, Claude Hackathon Bengaluru 2026','1 of 3 ITU Youth Envoys from India','AI Engineering Intern, ABB India','215 / ~4,000 in HackerRank’s Orchestrated hackathon','1 of 100, IISc EE Summer School'];
-const TOOLKIT=['AI agents','LLMs','MCP','API integrations','Python','JavaScript','Embedded C','FastAPI','Next.js','Claude Code','Codex','ESP32S3','Raspberry Pi','SPICE','ngspice','Git'];
+const YEARS={2026:'Agents, a hackathon win and the ITU',2025:'Industry and research',2024:'Leading and first wins',2023:'Engineering begins',2022:'A community',2004:'Where it all started'};
+const NOW=['Building Project Sunaina','Building Oreo','ITU Youth Envoy, India','B.E. ECE at BMSCE, 2023 — 2027'];
+const HIGHLIGHTS=['Winner, Claude Hackathon Bengaluru 2026','1 of 3 Indians among 184 ITU Youth Envoys','AI Engineering Intern, ABB India','Top 6% in HackerRank Orchestrate (215 / 4,000+)','1 of 100, IISc EE Summer School','5,000+ student community founder'];
+const TOOLKIT=['Claude Code','Codex','Multi-agent orchestration','Function calling','Context engineering','Evals','Python','C/C++','JavaScript','FastAPI','Next.js','Streamlit','FreeRTOS','ESP32-S3','STM32','TinyML','ngspice','xschem','Git','Linux'];
 const MORE=[['Decision Autopsy','An AI tool that simulates possible future outcomes of a decision.','/Decision-Autopsy'],['Li-Fi with an ESP32','Sends binary data by blinking an LED and reads it with a light sensor.','/Li-Fi-using-ESP-LED-LDR']];
 
 /* ── helpers ─────────────────────────────────────────────── */
@@ -311,13 +314,13 @@ const TILES=[
  `<div class="t" style="--ar:3/4"><img src="${P}" style="object-position:46% 60%" alt=""></div>`,
  `<div class="t vi"><img class="ob" src="${O}" alt=""><span>Oreo<small>AI agent · building</small></span></div>`,
  `<div class="t dk" style="--ar:1/1"><span><b style="color:#c4a8ff">Top 6%</b><small>HackerRank</small></span></div>`,
- `<div class="t" style="--ar:5/4">${SV.wave}<span>Circuit Rachna<small>CMOS → ngspice</small></span></div>`,
+ `<div class="t" style="--ar:5/4">${SV.wave}<span>Circuit Rachna<small>English → SPICE</small></span></div>`,
  `<div class="t lv" style="--ar:1/1"><img class="ob" src="assets/logos/claude-hackathon.svg" alt="" style="inset:12% 12% 40%;width:76%;height:48%" onerror="this.remove()"><span><b>Winner</b><small>Claude Hackathon ’26</small></span></div>`,
- `<div class="t" style="--ar:5/4">${SV.draw}<span>Drawing agent<small>Seconds, not weeks</small></span></div>`,
+ `<div class="t" style="--ar:5/4">${SV.draw}<span>Critical FAIR<small>Minutes, not weeks</small></span></div>`,
  `<div class="t dk" style="--ar:4/3"><span><b>ITU</b><small>Youth Envoy, India</small></span></div>`,
  `<div class="t" style="--ar:3/4"><img src="${P}" style="object-position:20% 30%" alt=""></div>`,
  `<div class="t" style="--ar:1/1"><span><b>1 of 100</b><small>IISc Summer School</small></span></div>`,
- `<div class="t dk" style="--ar:5/4">${SV.sig}<span>TinyML<small>ESP32S3 · edge AI</small></span></div>`,
+ `<div class="t dk" style="--ar:5/4">${SV.sig}<span>Sunaina<small>TinyML · ESP32-S3</small></span></div>`,
  `<div class="t" style="--ar:4/3"><span><b>ABB</b><small>AI Engineering Intern</small></span></div>`,
  `<div class="t vi" style="--ar:1/1"><span><b>17+</b><small>IEEE events led</small></span></div>`,
  `<div class="t" style="--ar:3/4"><img src="${P}" style="object-position:70% 80%" alt=""></div>`,
@@ -351,7 +354,7 @@ const badge=b=>b?`<span class="bd ${b[1]||''}">${b[1]=='g'?'<span class="dot"></
 const post=(p,end)=>p.sm
  ?`<article class="post sm rv${end?' end':''}">${logo(p.logo,p.mono,'sm')}<div class="sl"><span class="dt">${p.d}</span><span>${p.t}</span>${badge(p.b)}</div></article>`
  :`<article class="post rv${end?' end':''}">${p.pin?'<span></span><div class="pin">📌 Pinned</div>':''}<div class="av"><img src="${P}" alt=""></div><div><div class="ph"><b>${ME.name}</b><span>${ME.handle} · ${p.d}</span></div><p class="tx">${p.t}</p>${badge(p.b)}${media(p.m)}<div class="pa">${(p.l||[]).map(l=>`<a href="${ME[l[1]]||l[1]}"${ext(ME[l[1]]||l[1])}>${l[0]}</a>`).join('')}${p.tag?`<span class="tg">${p.tag}</span>`:''}</div></div></article>`;
-$('#feed').innerHTML=YR.map(y=>{const L=POSTS.filter(p=>p.y==y);return (y==2004?'<div class="gap">2005 — 2022 · growing up, school and the first circuits</div>':'')+`<section id="y${y}" data-y aria-label="${y}"><div class="yp"><b>${y}</b>${YEARS[y]}</div>${L.map((p,i)=>post(p,i==L.length-1)).join('')}</section>`}).join('');
+$('#feed').innerHTML=YR.map(y=>{const L=POSTS.filter(p=>p.y==y);return (y==2004?'<div class="gap">2005 — 2021 · growing up, school and the first circuits</div>':'')+`<section id="y${y}" data-y aria-label="${y}"><div class="yp"><b>${y}</b>${YEARS[y]}</div>${L.map((p,i)=>post(p,i==L.length-1)).join('')}</section>`}).join('');
 
 /* ── side panel ──────────────────────────────────────────── */
 $('#side').innerHTML=`
@@ -555,10 +558,10 @@ html.wip-lock .hero .center{visibility:hidden}
       <header class="whd"><h2 id="wip-h">Manish <span class="wsur">Kumar Mandal</span></h2><span id="wip-c" class="wq" style="--i:0">Bengaluru</span></header>
       <div class="wintro">
         <p class="wlead wq" style="--i:1"><em>Electronics engineer</em> by degree. I think <em>AI is the most valuable technology</em> of our time, and I want to build something meaningful with it.</p>
-        <p class="wmore wq" style="--i:2">Won the <span class="wt" tabindex="0">Claude Hackathon<span class="wtip" role="tooltip"><b>Winner, Claude Hackathon</b>Bengaluru, 2026</span></span> in Bengaluru. Interned as an AI engineer at <span class="wt" tabindex="0">ABB<span class="wtip" role="tooltip"><b>AI Engineering Intern, ABB India</b>Built AI agents for an analytics workflow with teams in India and Sweden.</span></span>. One of India’s Youth Envoys to the <span class="wt" tabindex="0">UN’s ITU<span class="wtip" role="tooltip"><b>ITU Generation Connect Youth Envoy</b>One of three from India. ITU is the UN agency for digital technologies, based in Geneva.</span></span> in Geneva, 2026–30.</p>
+        <p class="wmore wq" style="--i:2">Won the <span class="wt" tabindex="0">Claude Hackathon<span class="wtip" role="tooltip"><b>Winner, Claude Hackathon</b>Critical FAIR · Bengaluru, 2026</span></span> in Bengaluru. Interned as an AI engineer at <span class="wt" tabindex="0">ABB<span class="wtip" role="tooltip"><b>AI Engineering Intern, ABB India</b>Built multi-agent systems and their orchestration for APEX, ABB’s in-house AI initiative, with teams in India and Sweden.</span></span>. One of India’s Youth Envoys to the <span class="wt" tabindex="0">UN’s ITU<span class="wtip" role="tooltip"><b>ITU Generation Connect Youth Envoy</b>One of 3 Indians among 184 envoys from 61 countries. ITU is the UN agency for digital technologies, based in Geneva.</span></span> in Geneva, 2026–30.</p>
       </div>
       <div class="wacts wq" style="--i:3">
-        <a class="wbtn wpri" href="ManishResume.pdf?v=2026-12-01" download="Manish-Kumar-Mandal-Resume.pdf" data-ev="resume">Download resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></a>
+        <a class="wbtn wpri" href="ManishResume.pdf?v=2026-12-09" download="Manish-Kumar-Mandal-Resume.pdf" data-ev="resume">Download resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></a>
         <nav class="wsoc" aria-label="Profiles">
             <a href="https://www.linkedin.com/in/man1shmandal" target="_blank" rel="noopener" data-ev="linkedin" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a>
             <a href="https://github.com/Man1shMandal" target="_blank" rel="noopener" data-ev="github" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
