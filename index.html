@@ -55,16 +55,15 @@ main{padding-left:var(--rail)}
 .ready .wall.l .in{transform:rotateY(var(--wl,40deg))}.ready .wall.r .in{transform:rotateY(var(--wr,-40deg))}
 .col{width:clamp(120px,11vw,168px);flex:none;overflow:hidden}
 .trk{display:flex;flex-direction:column;gap:12px;animation:up var(--d,50s) linear infinite}
-.col:nth-child(2n) .trk{animation-direction:reverse}
-@keyframes up{to{transform:translateY(-50%)}}
+@keyframes up{to{transform:translateY(calc(-50% - 6px))}}
 .band{position:absolute;left:-10%;right:-10%;height:24%;perspective:700px}
 .band.tp{top:-2%;-webkit-mask:linear-gradient(#000 30%,transparent);mask:linear-gradient(#000 30%,transparent)}
 .band.bt{bottom:-2%;-webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%)}
 .band .in{display:flex;flex-direction:column;gap:10px;transform-style:preserve-3d;transition:transform 1.6s var(--e)}
 .band.tp .in{transform-origin:50% 0;transform:rotateX(-55deg)}.band.bt .in{transform-origin:50% 100%;transform:rotateX(55deg)}
 .ready .band.tp .in{transform:rotateX(-38deg)}.ready .band.bt .in{transform:rotateX(38deg)}
-.rowt{display:flex;gap:10px;width:max-content;animation:lt var(--d,40s) linear infinite}.rowt+.rowt{animation-direction:reverse}
-@keyframes lt{to{transform:translateX(-50%)}}
+.rowt{display:flex;gap:10px;width:max-content;animation:lt var(--d,40s) linear infinite}
+@keyframes lt{to{transform:translateX(calc(-50% - 5px))}}
 .t{position:relative;flex:none;aspect-ratio:var(--ar,4/5);border-radius:14px;overflow:hidden;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;background:#15141c;box-shadow:inset 0 0 0 1px #ffffff14,0 16px 30px -16px #000;font-weight:700;letter-spacing:-.03em;line-height:1.05}
 .rowt .t{width:116px;aspect-ratio:1;font-size:12px;padding:9px}
 .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -355,34 +354,34 @@ const TL=(n,ar,pos,cap)=>`<div class="t${cap?' pc':''}" style="--ar:${ar}"><img 
 const ST=(b,s,cls,ar)=>`<div class="t ${cls}" style="--ar:${ar}"><span><b>${b}</b><small>${s}</small></span></div>`;
 /* 27 curated tiles — each one says something true about Manish, no near-duplicates.
    Desktop: tile i goes to column i%6. Phones: rows are consecutive groups of 7. */
-const TILES=[
+const TILES=[ /* in journey order: top achievements first, read across the top row and down */
+ `<div class="t dk" style="--ar:1/1"><img class="ob" src="assets/logos/hackerrank.svg" alt="" style="inset:14% 32% 48%;width:36%;height:38%;filter:none"><span><b style="color:#c4a8ff">Top 6%</b><small>HackerRank Orchestrate</small></span></div>`,
+ `<div class="t lv" style="--ar:1/1"><img class="ob" src="assets/logos/claude-hackathon.svg" alt="" style="inset:10% 22% 50%;width:56%;height:40%"><span><b>Winner</b><small>Claude Hackathon ’26</small></span></div>`,
+ TL('cf-review','5/4','0 0',`<b class="nm">Critical FAIR</b><small>AS9102 report in under a minute</small>`),
  TL('silhouette','3/4','50% 45%'),
  TL('itu-hq','4/3','',`<b class="nm">Geneva</b><small>ITU Youth Envoy, 2026‑30</small>`),
- TL('arms','3/4','50% 30%'),
- TL('cf-review','5/4','0 0',`<b class="nm">Critical FAIR</b><small>AS9102 report in under a minute</small>`),
- TL('mountains','3/4','46% 60%'),
- TL('sunaina-cam','4/5','50% 50%',`<b class="nm">Sunaina</b><small>TinyML on ESP32-S3</small>`),
- `<div class="t dk" style="--ar:1/1"><img class="ob" src="assets/logos/hackerrank.svg" alt="" style="inset:14% 32% 48%;width:36%;height:38%;filter:none"><span><b style="color:#c4a8ff">Top 6%</b><small>HackerRank Orchestrate</small></span></div>`,
- ST('₹3 lakh','raised in sponsorships','vi','4/3'),
- `<div class="t lv" style="--ar:1/1"><img class="ob" src="assets/logos/claude-hackathon.svg" alt="" style="inset:10% 22% 50%;width:56%;height:40%"><span><b>Winner</b><small>Claude Hackathon ’26</small></span></div>`,
  ST('1 of 3','Indian ITU Youth Envoys','dk','3/4'),
- `<div class="t wh" style="--ar:4/3"><img class="ob" src="assets/logos/abb.svg" alt=""><span><small>AI Engineering Intern · APEX</small></span></div>`,
- ST('5,000+','students in my community','dk','1/1'),
- TL('iisc','1/1','70% 50%',`<b>1 of 100</b><small>IISc EE Summer School</small>`),
- TL('profile','3/4','50% 28%'),
- TL('bmsce','4/3','60% 50%',`<b>9.0</b><small>SGPA · ECE, BMSCE</small>`),
- TL('desk','4/5','30% 40%'),
- `<div class="t vi" style="--ar:1/1"><img class="ob" src="${O}" alt="" style="inset:8% 18% 40%;width:64%;height:52%"><span><b class="nm">Oreo</b><small>AI agent · building</small></span></div>`,
  TL('itu-announcement','1/1','50% 62%',`<small>Announced by DoT India</small>`),
+ TL('arms','3/4','50% 30%'),
+ TL('sunaina-cam','4/5','50% 50%',`<b class="nm">Sunaina</b><small>TinyML on ESP32-S3</small>`),
+ ST('~2 KB','int8 TinyML model','dk','3/4'),
+ `<div class="t vi" style="--ar:1/1"><img class="ob" src="${O}" alt="" style="inset:8% 18% 40%;width:64%;height:52%"><span><b class="nm">Oreo</b><small>AI agent · building</small></span></div>`,
+ TL('profile','3/4','50% 28%'),
  `<div class="t" style="--ar:5/4">${SV.wave}<span><b class="nm">Circuit Rachna</b><small>English → SPICE</small></span></div>`,
- ST('20+','paid embedded builds','dk','4/3'),
- `<div class="t vi" style="--ar:1/1"><img class="ob" src="assets/logos/ieee.svg" alt="" style="inset:14% 22% 54%;width:56%;height:28%;filter:brightness(0) invert(1)"><span><b>17+</b><small>IEEE events led</small></span></div>`,
- `<div class="t wh" style="--ar:3/4"><img class="ob" src="assets/logos/emblem.webp" alt="" style="inset:12% 28% 36%;width:44%;height:52%"><span><small>Sanchar Mitra · DoT</small></span></div>`,
- ST('60+','students taught RTOS','lv','1/1'),
- ST('1st','Gradient AI Week','lv','4/3'),
- ST('2025','IEEE PES branch award','dk','4/3'),
+ `<div class="t wh" style="--ar:4/3"><img class="ob" src="assets/logos/abb.svg" alt=""><span><small>AI Engineering Intern · APEX</small></span></div>`,
+ TL('iisc','1/1','70% 50%',`<b>1 of 100</b><small>IISc EE Summer School</small>`),
+ TL('desk','4/5','30% 40%'),
  ST('Winner','MEDNXT hackathon','vi','1/1'),
- ST('~2 KB','int8 TinyML model','dk','3/4')];
+ ST('2025','IEEE PES branch award','dk','4/3'),
+ `<div class="t vi" style="--ar:1/1"><img class="ob" src="assets/logos/ieee.svg" alt="" style="inset:14% 22% 54%;width:56%;height:28%;filter:brightness(0) invert(1)"><span><b>17+</b><small>IEEE events led</small></span></div>`,
+ TL('mountains','3/4','46% 60%'),
+ ST('60+','students taught RTOS','lv','1/1'),
+ `<div class="t wh" style="--ar:3/4"><img class="ob" src="assets/logos/emblem.webp" alt="" style="inset:12% 28% 36%;width:44%;height:52%"><span><small>Sanchar Mitra · DoT</small></span></div>`,
+ ST('20+','paid embedded builds','dk','4/3'),
+ ST('1st','Gradient AI Week','lv','4/3'),
+ TL('bmsce','4/3','60% 50%',`<b>9.0</b><small>SGPA · ECE, BMSCE</small>`),
+ ST('₹3 lakh','raised in sponsorships','vi','4/3'),
+ ST('5,000+','students in my community','dk','1/1')];
 const deal=(n,k)=>TILES.filter((_,i)=>i%n==k);
 const rowOf=r=>TILES.slice(r*7,r*7+7);
 const portraitQ=matchMedia('(max-aspect-ratio:1/1)');
@@ -392,6 +391,9 @@ function walls(){
   else{const wall=(c,k)=>`<div class="wall ${c}"><div class="in">${[0,1,2].map(i=>{const a=deal(6,k+i).join('');return `<div class="col"><div class="trk" style="--d:${46+i*9}s">${a}${a}</div></div>`}).join('')}</div></div>`;w.innerHTML=wall('l',0)+wall('r',3)}
 }
 walls();portraitQ.addEventListener('change',walls);
+/* same speed everywhere (px per second), whatever a column's length */
+function pace(){document.querySelectorAll('#walls .trk,#walls .rowt').forEach(el=>{const v=el.classList.contains('trk')?el.scrollHeight:el.scrollWidth;el.style.setProperty('--d',(v/2/22).toFixed(1)+'s')})}
+requestAnimationFrame(pace);portraitQ.addEventListener('change',()=>requestAnimationFrame(pace));addEventListener('resize',()=>requestAnimationFrame(pace));
 
 /* ── feed ────────────────────────────────────────────────── */
 /* Every moment has its own image slot. Drop the official file into assets/logos/<name>.svg (or assets/photos, assets/shots);
