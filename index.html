@@ -13,8 +13,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://www.manish.engineer">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Manish Kumar Mandal","url":"https://www.manish.engineer","jobTitle":"AI Agent Engineer","email":"mailto:connect.manishmandal@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Bengaluru","addressCountry":"IN"},"alumniOf":"BMS College of Engineering","sameAs":["https://github.com/Man1shMandal","https://www.linkedin.com/in/man1shmandal","https://www.instagram.com/man1shmandal/"]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Inter Tight";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-tight-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"Inter Tight";font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-tight-extra.woff2) format("woff2");unicode-range:U+20B9}</style>
 <style>
 :root{
   --bg:#050507;--panel:#0b0a0f;--card:#121118;--ink:#f6f5fa;--text:#e4e2ec;--mid:#9a98a8;--soft:#62606f;
@@ -66,7 +66,7 @@ main{padding-left:var(--rail)}
 .rowt{display:flex;gap:10px;width:max-content;animation:lt var(--d,40s) linear infinite}.rowt+.rowt{animation-direction:reverse}
 @keyframes lt{to{transform:translateX(-50%)}}
 .t{position:relative;flex:none;aspect-ratio:var(--ar,4/5);border-radius:14px;overflow:hidden;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;background:#15141c;box-shadow:inset 0 0 0 1px #ffffff14,0 16px 30px -16px #000;font-weight:700;letter-spacing:-.03em;line-height:1.05}
-.rowt .t{width:100px;aspect-ratio:1;font-size:12px}
+.rowt .t{width:116px;aspect-ratio:1;font-size:12px;padding:9px}
 .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .t img.ob{inset:14%;width:72%;height:72%;object-fit:contain;filter:drop-shadow(0 12px 10px #0006)}
 .t svg{position:absolute;inset:10px 10px auto;width:calc(100% - 20px)}
@@ -123,6 +123,8 @@ main{padding-left:var(--rail)}
 .av{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px var(--panel),0 0 0 3px #ffffff1c}
 .av img{width:100%;height:100%;object-fit:cover;object-position:48% 40%;transform:scale(1.9) translateY(4%)}
 .pin{grid-column:2;margin:-4px 0 4px;font-size:12.5px;color:var(--mid)}
+.av.mk{width:12px;height:12px;margin-top:7px;justify-self:center;background:var(--panel);box-shadow:0 0 0 2px #c4a8ff99,0 0 12px #8a6cf566}.post:before{top:38px}
+@media(max-width:700px){.post:before{top:36px!important}}
 .ph{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14.5px;line-height:1.3}.ph b{font-weight:700}.ph span{color:var(--mid)}
 .tx{margin:4px 0 0;font-size:15.5px;line-height:1.5;color:var(--text)}.tx strong{color:var(--ink);font-weight:600}.tx em{font-style:normal;color:var(--lav)}
 .bd{display:inline-flex;align-items:center;gap:6px;margin-top:10px;height:26px;padding:0 11px;border-radius:999px;background:var(--grad);color:#120c24;font-size:12.5px;font-weight:700}
@@ -154,6 +156,45 @@ main{padding-left:var(--rail)}
 .brand{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 20px}
 .brand .logo{margin-bottom:8px}.brand b{font-size:16px;font-weight:700;letter-spacing:-.02em}.brand small{font-size:13px;color:var(--mid)}
 .vis.bv{aspect-ratio:auto;min-height:220px;padding:30px 0}.vis .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;filter:none}
+/* real venue photo behind a moment (assets/places) */
+.vis.ph{min-height:280px;background:#0a0812}.vis.ph:before{display:none}
+.vis picture{position:absolute;inset:0}
+.vis img.pl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);filter:saturate(.95) brightness(.95);transform:scale(1.06);transition:transform 1.6s var(--e),filter .8s}
+.vis.ph:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(42% 58% at 50% 52%,#0a08128c,#0a081200),linear-gradient(180deg,color-mix(in oklab,var(--h) 30%,transparent),#0a081200 38%,#0a0812a6)}
+.md:hover img.pl{transform:scale(1);filter:saturate(1.05) brightness(1)}
+.vis.ph .brand{z-index:2}.vis.ph .brand b{font-size:17px;text-shadow:0 2px 16px #000}.vis.ph .brand small{color:#ffffffcc;text-shadow:0 1px 10px #000}
+.vis .cr{position:absolute;right:12px;bottom:9px;z-index:3;font-size:10px;letter-spacing:.02em;color:#ffffff66;transition:color .3s}.vis .cr:hover{color:#fff}
+.vis .shot{z-index:4}
+.t.pc:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,#0a0812e6)}.t.pc span{z-index:1;color:#fff;text-shadow:0 1px 12px #0009}.t.pc img{filter:saturate(.85)}
+.t.wh{background:#fff;color:#0a0812}.t.wh img.ob{filter:none;inset:16% 16% 36%;width:68%;height:48%}.t.wh small{opacity:.65}
+/* tile type: names smaller than numbers; labels never exceed 2 lines (3 on phones) */
+.t b.nm{font-size:clamp(17px,1.45vw,22px);letter-spacing:-.025em}.rowt .t b{font-size:17px!important}.rowt .t b.nm{font-size:13px!important;line-height:1.1}.rowt .t small{margin-top:3px;font-size:9.5px}.rowt .t img.ob{inset:10% 25% 50%!important;width:50%!important;height:40%!important}.rowt .t.wh img.ob{inset:12% 18% 44%!important;width:64%!important;height:44%!important}
+.t small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.25}.rowt .t small{-webkit-line-clamp:2}.rowt .t.dk img.ob,.rowt .t.lv img.ob{display:none}.rowt .t.vi img.ob+span small{display:none}
+/* image-led moments (v2): the picture leads, a small caption names it */
+.ed{position:relative;margin:12px 0 0;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#0b0a10;box-shadow:0 0 0 1px #ffffff14,0 30px 60px -34px #000}
+.ed>img,.ed>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transform:scale(1.035);transition:transform 1.8s var(--e)}
+.ed:hover>img,.ed:hover>picture>img{transform:scale(1)}
+.ed:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#07060b00 48%,#07060bd9)}
+.ed.ui{background:#f4f4f6}.ed.ui:after{background:linear-gradient(180deg,#07060b00 52%,#07060bd0)}
+.ed .cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;display:flex;align-items:center;gap:12px;margin:0}
+.lgc{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#fff;box-shadow:0 8px 18px -8px #000}
+.lgc img{width:74%;height:74%;object-fit:contain}
+.ed .cap b,.qf b{display:block;font-size:14.5px;font-weight:650;letter-spacing:-.01em;color:#fff}
+.ed .cap small,.qf small{display:block;margin-top:1px;font-size:12.5px;color:#ffffffa8}
+.ed .cr{position:absolute;top:10px;right:10px;z-index:2;padding:3px 8px;border-radius:999px;background:#07060b80;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:10px;color:#ffffffb0;transition:color .3s}.ed .cr:hover{color:#fff}
+.plate{margin-top:12px;border-radius:18px;overflow:hidden;background:#fff;color:#0a0812;box-shadow:0 0 0 1px #ffffff14,0 30px 60px -34px #000}
+.plate .pm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:220px;padding:38px 24px;background:#fff}
+.plate .pm>img{width:auto;max-width:72%}
+.plate .st{font-size:28px;font-weight:800;letter-spacing:-.04em;line-height:1}.plate .st span{font-size:16px;font-weight:600;color:#6b6879;margin-left:6px;letter-spacing:-.01em}
+.plate .pf{display:flex;justify-content:space-between;align-items:center;gap:4px 14px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid #0a08120f;font-size:12.5px;color:#5d5a6e}.plate .pf b{font-size:13.5px;font-weight:650;color:#0a0812}
+.gov{display:flex;align-items:center;gap:18px}.gov .em{height:86px;width:auto}.gov .gt{display:flex;flex-direction:column;gap:3px;line-height:1.2}.gov .gt span{font-size:13px;color:#3b3946}.gov .gt b{font-size:17px;font-weight:700;letter-spacing:-.02em}.gov .gt small{font-size:11.5px;color:#6b6879}.gov i{align-self:stretch;width:1px;background:#0a081214}.gov .ss{height:66px;width:auto}
+@media(max-width:600px){.gov{flex-wrap:wrap;justify-content:center;text-align:center}.gov .gt{align-items:center}.gov i{display:none}}
+.qt{margin-top:12px;border-radius:18px;overflow:hidden;background:#0d0c12;box-shadow:inset 0 0 0 1px #ffffff1c}
+.qh{display:flex;align-items:center;gap:8px;padding:14px 16px 0;font-size:14px}.qh b{font-weight:700}.qh .hd{color:var(--mid)}
+.qa{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff}.qa img{height:21px;width:auto}
+.qt p{margin:6px 16px 12px;font-size:14.5px;line-height:1.5;color:var(--text)}.qt p strong{color:var(--ink)}
+.qt picture{display:block;margin:0 12px;border-radius:12px;overflow:hidden;background:#fff}.qi{display:block;width:100%;height:auto}
+.qf{display:flex;align-items:center;gap:12px;padding:12px 16px 14px}
 .post.sm{align-items:center;padding:8px 20px 10px}
 .post.sm:before{top:0;bottom:0}.post.sm.end:before{display:block;bottom:50%}
 .nd{position:relative;z-index:1;justify-self:center;width:10px;height:10px;border-radius:50%;background:var(--panel);box-shadow:0 0 0 2px #ffffff40}
@@ -220,7 +261,7 @@ footer{margin-top:90px;display:flex;justify-content:space-between;gap:10px;font-
   <div class="walls" id="walls" aria-hidden="true"></div>
   <div class="center">
     <div class="stage" id="stage"><div class="card3d" id="card">
-      <div class="photo"><img id="me" src="assets/manish-mountains.jpg" alt="Manish Kumar Mandal standing on a monastery balcony with snow-capped mountains behind"></div>
+      <div class="photo"><img id="me" src="assets/manish-mountains.webp" decoding="async" alt="Manish Kumar Mandal standing on a monastery balcony with snow-capped mountains behind"></div>
       <div class="float"><span class="dot"></span>Building Oreo</div>
     </div></div>
     <div class="who"><b>Manish Kumar Mandal</b><span class="chip">Bengaluru, India</span></div>
@@ -247,7 +288,7 @@ footer{margin-top:90px;display:flex;justify-content:space-between;gap:10px;font-
   </section>
 </div>
 </main>
-<img id="oreoimg" src="assets/oreo.png" alt="" hidden>
+<img id="oreoimg" src="assets/oreo.webp" alt="" hidden>
 
 <script>
 /* ════════════════════════════════════════════════════════════
@@ -263,20 +304,20 @@ const ME={
 // year, date label, text, badge, media, links, tag, flags {pin, sm}
 const POSTS=[
  {y:2026,d:'Oct 2026',pin:1,t:'Building <strong>Oreo</strong>, a conversational AI agent with streamed replies, file attachments, saved chats and cited web research.',b:['Building now','g'],m:{k:'link',v:'oreo',h:'#4b3478',dom:'oreo.manish.engineer',title:'Oreo · conversational AI agent'},l:[['Try Oreo ↗','oreo']],tag:'Project'},
- {y:2026,d:'Oct 2026',t:'Ranked <em>215 of 4,000+</em> in <strong>HackerRank Orchestrate</strong> with a data-deletion audit agent, backed by 100 unit tests.',b:['🏆 Top 6%'],m:{k:'brand',logo:'hackerrank',mono:'HR',n:'HackerRank',s:'Orchestrate · 215 / 4,000+',h:'#4a2d8a'},tag:'Hackathon'},
- {y:2026,d:'Sep 2026',t:'We won the <strong>Claude Hackathon, Bengaluru</strong> with <strong>Critical FAIR</strong>: it turns engineering drawings into AS9102 FAIR inspection reports in under a minute, work estimated at weeks by hand. OCR and OpenCV place every balloon pixel-exact; Claude vision reads the drawing.',b:['🏆 Winner'],m:{k:'brand',logo:'claude-hackathon',mono:'CH',n:'Claude Hackathon, Bengaluru',s:'Winner · Critical FAIR, automated CAD inspection reports',h:'#3b2a74',photo:'claude-hackathon'},tag:'Hackathon'},
- {y:2026,d:'Aug 2026',t:'Selected as an <strong>ITU Generation Connect Youth Envoy</strong>, representing India in Geneva: one of 3 Indians among 184 envoys from 61 countries, nominated by DoT.',m:{k:'brand',logo:'itu',mono:'ITU',n:'International Telecommunication Union',s:'Generation Connect Youth Envoy · 2026 — 2030',h:'#2a3a7a'},tag:'Role'},
- {y:2026,d:'Aug 2026',t:'Started <strong>Project Sunaina</strong>, self-configuring visual inspection on an ESP32-S3. An on-device LLM agent sets up each new product, and a ~2 KB int8 anomaly model learns from just 2 good parts: no cloud, no GPU, TinyML stack written from scratch on FreeRTOS.',b:['In progress','g'],m:{k:'svg',v:'sig',h:'#2c2f66',shot:'tinyml'},tag:'Project'},
- {y:2026,d:'Feb 2026',t:'Built <strong>Circuit Rachna</strong>: plain-English circuit requests in, SPICE netlist, schematic, ngspice simulation and waveform metrics out. The model picks from validated templates instead of writing SPICE itself, so results stay reliable.',m:{k:'svg',v:'wave',h:'#3a2a6e',shot:'circuit-rachna'},tag:'Project'},
- {y:2025,d:'Dec 2025',t:'Joined <strong>ABB India</strong> as an AI Engineering Intern, building multi-agent systems and their orchestration for <strong>APEX</strong>, ABB’s in-house AI initiative, with a team across India and Sweden.',m:{k:'brand',logo:'abb',mono:'ABB',n:'ABB India',s:'AI Engineering Intern · Dec 2025 — Mar 2026',h:'#3a2b5e'},tag:'Internship'},
- {y:2025,d:'Jun 2025',t:'One of <em>100 participants from across India</em> at the IISc EE Summer School.',m:{k:'brand',logo:'iisc',mono:'IISc',n:'Indian Institute of Science, Bengaluru',s:'EE Summer School · Jun — Jul 2025',h:'#33306e'},tag:'Programme'},
+ {y:2026,d:'Oct 2026',t:'Ranked <em>215 of 4,000+</em> in <strong>HackerRank Orchestrate</strong> with a data-deletion audit agent, backed by 100 unit tests.',b:['🏆 Top 6%'],m:{k:'plate',img:'assets/logos/hackerrank.svg',ih:58,stat:'215<span>of 4,000+</span>',n:'HackerRank Orchestrate',s:'Top 6% · data-deletion audit agent'},tag:'Hackathon'},
+ {y:2026,d:'Sep 2026',t:'We won the <strong>Claude Hackathon, Bengaluru</strong> with <strong>Critical FAIR</strong>: it turns engineering drawings into AS9102 FAIR inspection reports in under a minute, work estimated at weeks by hand. OCR and OpenCV place every balloon pixel-exact; Claude vision reads the drawing.',b:['🏆 Winner'],m:{k:'ed',ui:1,img:'assets/work/critical-fair-review.webp',pos:'50% 18%',alt:'Critical FAIR reviewing balloons on an engineering drawing',chip:'assets/logos/claude-hackathon.svg',n:'Critical FAIR · Claude Hackathon, Bengaluru',s:'Winner · engineering drawing in, AS9102 report out'},tag:'Hackathon'},
+ {y:2026,d:'Aug 2026',t:'Selected as an <strong>ITU Generation Connect Youth Envoy</strong>, representing India in Geneva: one of 3 Indians among 184 envoys from 61 countries, nominated by DoT.',m:{k:'quote'},tag:'Role'},
+ {y:2026,d:'Aug 2026',t:'Started <strong>Project Sunaina</strong>, self-configuring visual inspection on an ESP32-S3. An on-device LLM agent sets up each new product, and a ~2 KB int8 anomaly model learns from just 2 good parts: no cloud, no GPU, TinyML stack written from scratch on FreeRTOS.',b:['In progress','g'],m:{k:'ed',ui:1,img:'assets/work/sunaina-dashboard.webp',pos:'50% 0%',alt:'Project Sunaina inspection dashboard rejecting a part',n:'Project Sunaina',s:'On-device visual inspection · ESP32-S3 · in progress'},tag:'Project'},
+ {y:2026,d:'Feb 2026',t:'Built <strong>Circuit Rachna</strong>: plain-English circuit requests in, SPICE netlist, schematic, ngspice simulation and waveform metrics out. The model picks from validated templates instead of writing SPICE itself, so results stay reliable.',m:{k:'svg',v:'wave',h:'#3a2a6e'},tag:'Project'},
+ {y:2025,d:'Dec 2025',t:'Joined <strong>ABB India</strong> as an AI Engineering Intern, building multi-agent systems and their orchestration for <strong>APEX</strong>, ABB’s in-house AI initiative, with a team across India and Sweden.',m:{k:'plate',img:'assets/logos/abb.svg',ih:150,n:'ABB India · APEX',s:'AI Engineering Intern · Dec 2025 — Mar 2026'},tag:'Internship'},
+ {y:2025,d:'Jun 2025',t:'One of <em>100 participants from across India</em> at the IISc EE Summer School.',m:{k:'ed',pic:1,img:'assets/places/iisc',pos:'72% 60%',alt:'Main Building, Indian Institute of Science',chip:'assets/logos/iisc.webp',n:'Indian Institute of Science, Bengaluru',s:'EE Summer School · Jun — Jul 2025',cr:['Sayantan Mondal, CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:Main_Building,_Indian_Institute_of_Science,_Bangalore,_Karnataka,_India_(2017).jpg']},tag:'Programme'},
  {y:2025,d:'May 2025',sm:1,logo:'mednxt',mono:'MX',t:'Won <strong>MEDNXT</strong> with a sensor-enabled healthcare kiosk.',b:['🏆 Winner']},
  {y:2024,d:'Dec 2024',sm:1,logo:'ieee',mono:'IEEE',t:'<strong>Technical Lead</strong>, IEEE BMSCE · 17+ technical events led.'},
- {y:2024,d:'Nov 2024',t:'Joined the <strong>Department of Telecommunications</strong> as a Sanchar Mitra Intern in the Sanchar Saathi programme, troubleshooting DoT’s 5G testbed and supporting 20+ technology awareness programmes.',m:{k:'brand',logo:'dot',mono:'DoT',n:'Department of Telecommunications',s:'Sanchar Mitra Intern · Nov 2024 — May 2025',h:'#2d3366'},tag:'Internship'},
+ {y:2024,d:'Nov 2024',t:'Joined the <strong>Department of Telecommunications</strong> as a Sanchar Mitra Intern in the Sanchar Saathi programme, troubleshooting DoT’s 5G testbed and supporting 20+ technology awareness programmes.',m:{k:'plate',gov:1,n:'Sanchar Mitra Intern',s:'Sanchar Saathi programme · Nov 2024 — May 2025'},tag:'Internship'},
  {y:2024,d:'2024',sm:1,mono:'IoT',t:'Started <strong>freelancing</strong> in embedded & IoT · 20+ paid projects.'},
  {y:2024,d:'Jul 2024',sm:1,logo:'pentagram',mono:'PS',t:'2nd place at <strong>Digital Digits</strong>, Pentagram Society.',b:['🥈 2nd place']},
  {y:2024,d:'Apr 2024',sm:1,logo:'gradient',mono:'GA',t:'Won an AI agent competition at <strong>Gradient AI Week</strong>.',b:['🏆 1st place']},
- {y:2023,d:'2023',t:'Started a B.E. in Electronics & Communication at <strong>BMS College of Engineering</strong>.',m:{k:'brand',logo:'bmsce',mono:'BMS',n:'BMS College of Engineering',s:'B.E. Electronics & Communication · 2023 — 2027 · SGPA 9.0',h:'#2a2a4a'},tag:'Education'},
+ {y:2023,d:'2023',t:'Started a B.E. in Electronics & Communication at <strong>BMS College of Engineering</strong>.',m:{k:'ed',pic:1,img:'assets/places/bmsce',pos:'60% 55%',alt:'BMS College of Engineering campus',chip:'assets/logos/bmsce.webp',n:'BMS College of Engineering',s:'B.E. Electronics & Communication · 2023 — 2027 · SGPA 9.0',cr:['Sujaybagi, public domain','https://commons.wikimedia.org/wiki/File:BMSCE_Pg_Block.jpg']},tag:'Education'},
  {y:2023,d:'2023',sm:1,mono:'₹',t:'<strong>BMSCE Sponsorship Team</strong> · raised ₹3 lakh in 2 years.'},
  {y:2022,d:'2022',sm:1,mono:'OC',t:'Founded the <strong>Opportunities Community</strong> · now 5,000+ students.'},
  {y:2004,d:'22 Jan 2004 · 10:20 pm',t:'Hello, world. 👋',b:['Day one','g'],m:{k:'alive'},tag:'Born'}
@@ -310,50 +351,77 @@ const YR=[...new Set(POSTS.map(p=>p.y))];
 $('#rail').innerHTML=`<a href="#now" class="on"><i></i>Now</a>`+YR.map(y=>`<a href="#y${y}"><i></i>${y}</a>`).join('');
 
 /* ── walls ───────────────────────────────────────────────── */
+const TL=(n,ar,pos,cap)=>`<div class="t${cap?' pc':''}" style="--ar:${ar}"><img src="assets/tiles/${n}.webp" alt="" decoding="async" fetchpriority="low" style="object-position:${pos||'50% 50%'}">${cap?`<span>${cap}</span>`:''}</div>`;
+const ST=(b,s,cls,ar)=>`<div class="t ${cls}" style="--ar:${ar}"><span><b>${b}</b><small>${s}</small></span></div>`;
+/* 27 curated tiles — each one says something true about Manish, no near-duplicates.
+   Desktop: tile i goes to column i%6. Phones: rows are consecutive groups of 7. */
 const TILES=[
- `<div class="t" style="--ar:3/4"><img src="${P}" style="object-position:46% 60%" alt=""></div>`,
- `<div class="t vi"><img class="ob" src="${O}" alt=""><span>Oreo<small>AI agent · building</small></span></div>`,
- `<div class="t dk" style="--ar:1/1"><span><b style="color:#c4a8ff">Top 6%</b><small>HackerRank</small></span></div>`,
- `<div class="t" style="--ar:5/4">${SV.wave}<span>Circuit Rachna<small>English → SPICE</small></span></div>`,
- `<div class="t lv" style="--ar:1/1"><img class="ob" src="assets/logos/claude-hackathon.svg" alt="" style="inset:12% 12% 40%;width:76%;height:48%" onerror="this.remove()"><span><b>Winner</b><small>Claude Hackathon ’26</small></span></div>`,
- `<div class="t" style="--ar:5/4">${SV.draw}<span>Critical FAIR<small>Minutes, not weeks</small></span></div>`,
- `<div class="t dk" style="--ar:4/3"><span><b>ITU</b><small>Youth Envoy, India</small></span></div>`,
- `<div class="t" style="--ar:3/4"><img src="${P}" style="object-position:20% 30%" alt=""></div>`,
- `<div class="t" style="--ar:1/1"><span><b>1 of 100</b><small>IISc Summer School</small></span></div>`,
- `<div class="t dk" style="--ar:5/4">${SV.sig}<span>Sunaina<small>TinyML · ESP32-S3</small></span></div>`,
- `<div class="t" style="--ar:4/3"><span><b>ABB</b><small>AI Engineering Intern</small></span></div>`,
- `<div class="t vi" style="--ar:1/1"><span><b>17+</b><small>IEEE events led</small></span></div>`,
- `<div class="t" style="--ar:3/4"><img src="${P}" style="object-position:70% 80%" alt=""></div>`,
- `<div class="t lv" style="--ar:4/3"><span><b>1st</b><small>Gradient AI Week</small></span></div>`,
- `<div class="t dk" style="--ar:1/1"><span><b>DoT</b><small>Sanchar Mitra</small></span></div>`];
-const pick=(k,n)=>Array.from({length:n},(_,i)=>TILES[(k*5+i*3)%TILES.length]);
+ TL('silhouette','3/4','50% 45%'),
+ TL('itu-hq','4/3','',`<b class="nm">Geneva</b><small>ITU Youth Envoy, 2026‑30</small>`),
+ TL('arms','3/4','50% 30%'),
+ TL('cf-review','5/4','0 0',`<b class="nm">Critical FAIR</b><small>AS9102 report in under a minute</small>`),
+ TL('mountains','3/4','46% 60%'),
+ TL('sunaina-cam','4/5','50% 50%',`<b class="nm">Sunaina</b><small>TinyML on ESP32-S3</small>`),
+ `<div class="t dk" style="--ar:1/1"><img class="ob" src="assets/logos/hackerrank.svg" alt="" style="inset:14% 32% 48%;width:36%;height:38%;filter:none"><span><b style="color:#c4a8ff">Top 6%</b><small>HackerRank Orchestrate</small></span></div>`,
+ ST('₹3 lakh','raised in sponsorships','vi','4/3'),
+ `<div class="t lv" style="--ar:1/1"><img class="ob" src="assets/logos/claude-hackathon.svg" alt="" style="inset:10% 22% 50%;width:56%;height:40%"><span><b>Winner</b><small>Claude Hackathon ’26</small></span></div>`,
+ ST('1 of 3','Indian ITU Youth Envoys','dk','3/4'),
+ `<div class="t wh" style="--ar:4/3"><img class="ob" src="assets/logos/abb.svg" alt=""><span><small>AI Engineering Intern · APEX</small></span></div>`,
+ ST('5,000+','students in my community','dk','1/1'),
+ TL('iisc','1/1','70% 50%',`<b>1 of 100</b><small>IISc EE Summer School</small>`),
+ TL('profile','3/4','50% 28%'),
+ TL('bmsce','4/3','60% 50%',`<b>9.0</b><small>SGPA · ECE, BMSCE</small>`),
+ TL('desk','4/5','30% 40%'),
+ `<div class="t vi" style="--ar:1/1"><img class="ob" src="${O}" alt="" style="inset:8% 18% 40%;width:64%;height:52%"><span><b class="nm">Oreo</b><small>AI agent · building</small></span></div>`,
+ TL('itu-announcement','1/1','50% 62%',`<small>Announced by DoT India</small>`),
+ `<div class="t" style="--ar:5/4">${SV.wave}<span><b class="nm">Circuit Rachna</b><small>English → SPICE</small></span></div>`,
+ ST('20+','paid embedded builds','dk','4/3'),
+ `<div class="t vi" style="--ar:1/1"><img class="ob" src="assets/logos/ieee.svg" alt="" style="inset:14% 22% 54%;width:56%;height:28%;filter:brightness(0) invert(1)"><span><b>17+</b><small>IEEE events led</small></span></div>`,
+ `<div class="t wh" style="--ar:3/4"><img class="ob" src="assets/logos/emblem.webp" alt="" style="inset:12% 28% 36%;width:44%;height:52%"><span><small>Sanchar Mitra · DoT</small></span></div>`,
+ ST('60+','students taught RTOS','lv','1/1'),
+ ST('1st','Gradient AI Week','lv','4/3'),
+ ST('2025','IEEE PES branch award','dk','4/3'),
+ ST('Winner','MEDNXT hackathon','vi','1/1'),
+ ST('~2 KB','int8 TinyML model','dk','3/4')];
+const deal=(n,k)=>TILES.filter((_,i)=>i%n==k);
+const rowOf=r=>TILES.slice(r*7,r*7+7);
 const portraitQ=matchMedia('(max-aspect-ratio:1/1)');
 function walls(){
   const w=$('#walls');
-  if(portraitQ.matches){const band=(c,k)=>`<div class="band ${c}"><div class="in">${[0,1].map(r=>{const a=pick(k+r,8).join('');return `<div class="rowt" style="--d:${44+r*8}s">${a}${a}</div>`}).join('')}</div></div>`;w.innerHTML=band('tp',0)+band('bt',2)}
-  else{const wall=(c,k)=>`<div class="wall ${c}"><div class="in">${[0,1,2].map(i=>{const a=pick(k+i,7).join('');return `<div class="col"><div class="trk" style="--d:${46+i*9}s">${a}${a}</div></div>`}).join('')}</div></div>`;w.innerHTML=wall('l',0)+wall('r',3)}
+  if(portraitQ.matches){const band=(c,k)=>`<div class="band ${c}"><div class="in">${[0,1].map(r=>{const a=rowOf(k+r).join('');return `<div class="rowt" style="--d:${44+r*8}s">${a}${a}</div>`}).join('')}</div></div>`;w.innerHTML=band('tp',0)+band('bt',2)}
+  else{const wall=(c,k)=>`<div class="wall ${c}"><div class="in">${[0,1,2].map(i=>{const a=deal(6,k+i).join('');return `<div class="col"><div class="trk" style="--d:${46+i*9}s">${a}${a}</div></div>`}).join('')}</div></div>`;w.innerHTML=wall('l',0)+wall('r',3)}
 }
 walls();portraitQ.addEventListener('change',walls);
 
 /* ── feed ────────────────────────────────────────────────── */
 /* Every moment has its own image slot. Drop the official file into assets/logos/<name>.svg (or assets/photos, assets/shots);
    until it exists, a neutral monogram tile is shown instead — never a redrawn logo. */
-const logo=(name,mono,size='')=>`<span class="logo ${size}"><span class="mono">${mono}</span>${name?`<img src="assets/logos/${name}.svg" alt="" onerror="if(!this.dataset.p){this.dataset.p=1;this.src='assets/logos/${name}.png'}else this.remove()">`:''}</span>`;
+const LOGOS={ieee:'assets/logos/ieee.svg'};   /* add a file here when a logo is supplied; others show the monogram */
+const logo=(name,mono,size='')=>`<span class="logo ${size}"><span class="mono">${mono}</span>${LOGOS[name]?`<img src="${LOGOS[name]}" alt="" loading="lazy" decoding="async">`:''}</span>`;
 const shot=(name,dir='shots')=>name?`<img class="shot" src="assets/${dir}/${name}.jpg" alt="" onerror="this.remove()">`:'';
+/* Venue photos in assets/places are openly licensed (Wikimedia Commons) and keep their credit link. Your own photo in assets/photos still covers them. */
+const place=p=>p?`<picture><source srcset="assets/places/${p.f}.webp" type="image/webp"><img class="pl" style="--pos:${p.pos||'50% 50%'}" src="assets/places/${p.f}.jpg" alt="" loading="lazy" decoding="async"></picture><a class="cr" href="${p.u}" target="_blank" rel="noopener">Photo: ${p.c}</a>`:'';
+/* v2 media: image-led cards (ed), white brand plates (plate), and the DoT India quote of the ITU selection (quote) */
+const GOV=`<div class="gov"><img class="em" src="assets/logos/emblem.webp" alt="State Emblem of India" loading="lazy" decoding="async"><div class="gt"><span lang="hi">दूरसंचार विभाग</span><b>Department of Telecommunications</b><small>Ministry of Communications, Government of India</small></div><i></i><img class="ss" src="assets/logos/dot.webp" alt="Sanchar Saathi" loading="lazy" decoding="async"></div>`;
+const QUOTE=`<div class="qt"><div class="qh"><span class="qa"><img src="assets/logos/emblem.webp" alt="" loading="lazy" decoding="async"></span><b>DoT India</b><span class="hd">@DoT_India · Aug 12, 2026</span></div><p>Three Sanchar Mitras from India Ankit Kumar Pal, <strong>Manish Kumar Mandal</strong> &amp; Susmita Sain have been selected as ITU Generation Connect Youth Envoys for 2026–2030.</p><picture><source srcset="assets/photos/itu-announcement.webp" type="image/webp"><img class="qi" src="assets/photos/itu-announcement.jpg" alt="DoT India's announcement graphic of the three Generation Connect Youth Envoys from India" loading="lazy" decoding="async"></picture><div class="qf"><span class="lgc"><img src="assets/logos/itu.webp" alt="" loading="lazy" decoding="async"></span><span><b>International Telecommunication Union</b><small>Generation Connect Youth Envoy · 2026 — 2030</small></span></div></div>`;
 const media=m=>{
   if(!m)return'';
-  const vis=(inner,h)=>`<div class="vis${inner.includes('class="brand"')?' bv':''}" style="--h:${h||'#3a2a6e'}">${inner}</div>`;
+  if(m.k=='ed'){const im=m.pic?`<picture><source srcset="${m.img}.webp" type="image/webp"><img src="${m.img}.jpg" alt="${m.alt||''}" loading="lazy" decoding="async"></picture>`:`<img src="${m.img}" alt="${m.alt||''}" loading="lazy" decoding="async">`;
+    return `<figure class="ed${m.ui?' ui':''}" style="--pos:${m.pos||'50% 50%'}">${im}<figcaption class="cap">${m.chip?`<span class="lgc"><img src="${m.chip}" alt="" loading="lazy" decoding="async"></span>`:''}<span><b>${m.n}</b><small>${m.s}</small></span></figcaption>${m.cr?`<a class="cr" href="${m.cr[1]}" target="_blank" rel="noopener">Photo: ${m.cr[0]}</a>`:''}</figure>`}
+  if(m.k=='plate')return `<div class="plate"><div class="pm">${m.gov?GOV:`<img src="${m.img}" alt="${m.n}" style="height:${m.ih||64}px" loading="lazy" decoding="async">`}${m.stat?`<b class="st">${m.stat}</b>`:''}</div><div class="pf"><b>${m.n}</b><span>${m.s}</span></div></div>`;
+  if(m.k=='quote')return QUOTE;
+  const vis=(inner,h,ph)=>`<div class="vis${inner.includes('class="brand"')?' bv':''}${ph?' ph':''}" style="--h:${h||'#3a2a6e'}">${inner}</div>`;
   if(m.k=='link')return `<a class="md lc" href="${ME.oreo}"${ext(ME.oreo)}>${vis(`<img src="${O}" alt="">`,m.h)}<div class="lb"><small>${m.dom}</small><b>${m.title}</b></div></a>`;
   if(m.k=='fig')return `<div class="md">${vis(`<div class="fig">${m.v}<small>${m.s}</small></div>`,m.h)}</div>`;
   if(m.k=='svg')return `<div class="md">${vis(SV[m.v]+shot(m.shot),m.h)}</div>`;
-  if(m.k=='brand')return `<div class="md">${vis(`<div class="brand">${logo(m.logo,m.mono,'xl')}<b>${m.n}</b><small>${m.s}</small></div>`+shot(m.photo,'photos'),m.h)}</div>`;
+  if(m.k=='brand')return `<div class="md">${vis(place(m.pl)+`<div class="brand">${logo(m.logo,m.mono,'xl')}<b>${m.n}</b><small>${m.s}</small></div>`+shot(m.photo,'photos'),m.h,m.pl)}</div>`;
   if(m.k=='org')return `<div class="md"><div class="org"><span class="lg">${m.lg}</span><div><b>${m.n}</b><small>${m.s}</small></div></div></div>`;
   if(m.k=='alive')return `<div class="md"><div class="alive"><small>Alive for</small><b id="age">—</b><span id="age2"></span></div></div>`;
 };
 const badge=b=>b?`<span class="bd ${b[1]||''}">${b[1]=='g'?'<span class="dot"></span>':''}${b[0]}</span>`:'';
 const post=(p,end)=>p.sm
  ?`<article class="post sm rv${end?' end':''}">${logo(p.logo,p.mono,'sm')}<div class="sl"><span class="dt">${p.d}</span><span>${p.t}</span>${badge(p.b)}</div></article>`
- :`<article class="post rv${end?' end':''}">${p.pin?'<span></span><div class="pin">📌 Pinned</div>':''}<div class="av"><img src="${P}" alt=""></div><div><div class="ph"><b>${ME.name}</b><span>${ME.handle} · ${p.d}</span></div><p class="tx">${p.t}</p>${badge(p.b)}${media(p.m)}<div class="pa">${(p.l||[]).map(l=>`<a href="${ME[l[1]]||l[1]}"${ext(ME[l[1]]||l[1])}>${l[0]}</a>`).join('')}${p.tag?`<span class="tg">${p.tag}</span>`:''}</div></div></article>`;
+ :`<article class="post rv${end?' end':''}">${p.pin?'<span></span><div class="pin">📌 Pinned</div>':''}<span class="av mk" aria-hidden="true"></span><div><div class="ph"><b>${ME.name}</b><span>${ME.handle} · ${p.d}</span></div><p class="tx">${p.t}</p>${badge(p.b)}${media(p.m)}<div class="pa">${(p.l||[]).map(l=>`<a href="${ME[l[1]]||l[1]}"${ext(ME[l[1]]||l[1])}>${l[0]}</a>`).join('')}${p.tag?`<span class="tg">${p.tag}</span>`:''}</div></div></article>`;
 $('#feed').innerHTML=YR.map(y=>{const L=POSTS.filter(p=>p.y==y);return (y==2004?'<div class="gap">2005 — 2021 · growing up, school and the first circuits</div>':'')+`<section id="y${y}" data-y aria-label="${y}"><div class="yp"><b>${y}</b>${YEARS[y]}</div>${L.map((p,i)=>post(p,i==L.length-1)).join('')}</section>`}).join('');
 
 /* ── side panel ──────────────────────────────────────────── */
@@ -574,7 +642,7 @@ html.wip-lock .hero .center{visibility:hidden}
       </div>
       <div class="wft wq" style="--i:4"><span id="wip-f">Still working on the website.</span></div>
     </div>
-    <figure class="wph"><img src="assets/soldering-2000.jpg" srcset="assets/soldering-1200.jpg 1200w,assets/soldering-2000.jpg 2000w" sizes="(max-width:1024px) 100vw,60vw" width="2000" height="1333" alt="Manish soldering a circuit at his desk, lit from behind by a studio light"></figure>
+    <figure class="wph"><picture><source type="image/webp" srcset="assets/soldering-1200.webp 1200w,assets/soldering-2000.webp 2000w" sizes="(max-width:1024px) 100vw,60vw"><img fetchpriority="high" src="assets/soldering-2000.jpg" srcset="assets/soldering-1200.jpg 1200w,assets/soldering-2000.jpg 2000w" sizes="(max-width:1024px) 100vw,60vw" width="2000" height="1333" alt="Manish soldering a circuit at his desk, lit from behind by a studio light"></picture></figure>
   </article>
   </div>
 </div>
@@ -598,7 +666,7 @@ html.wip-lock .hero .center{visibility:hidden}
   /* name: letters rise in one by one */
   const h=document.getElementById('wip-h');let d=0;
   const split=node=>[...node.childNodes].forEach(n=>{if(n.nodeType===3){const frag=document.createDocumentFragment();
-    [...n.textContent].forEach(ch=>{if(ch===' '){frag.append(' ');return}const sp=document.createElement('span');sp.className='wch';sp.style.setProperty('--d',d++);sp.textContent=ch;frag.append(sp)});n.replaceWith(frag)}else split(n)});
+    n.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){frag.append(w);return}const wd=document.createElement('span');wd.style.whiteSpace='nowrap';[...w].forEach(ch=>{const sp=document.createElement('span');sp.className='wch';sp.style.setProperty('--d',d++);sp.textContent=ch;wd.append(sp)});frag.append(wd)});n.replaceWith(frag)}else split(n)});
   h.setAttribute('aria-label',h.textContent);split(h);
 
   /* skip the intro on any click or key */
@@ -669,5 +737,100 @@ html.wip-lock .hero .center{visibility:hidden}
 })();
 </script>
 <!-- ═══ /WIP OVERLAY ═══ -->
+<!-- ═══ LED STRIPS — two diffused side strips running WLED's "Lightning" (Manish's own touch). Self-contained: delete this block to remove. ═══ -->
+<div id="ledfx" aria-hidden="true"><i class="lw l"></i><i class="lw r"></i><b class="lx l"><i class="sg"></i></b><b class="lx r"><i class="sg"></i></b></div>
+<style>
+#ledfx{position:fixed;inset:0;pointer-events:none;z-index:2147483000}
+#ledfx .lx{position:absolute;top:26px;bottom:26px;width:3px}
+#ledfx .l{left:6px}#ledfx .r{right:6px}
+#ledfx .sg{position:absolute;left:0;right:0;top:0;height:0;opacity:0;border-radius:3px;will-change:opacity;
+  background:linear-gradient(180deg,#fff0,#fff 7px,#fff calc(100% - 7px),#fff0);
+  box-shadow:0 0 4px 1px #f4f0ff,0 0 14px 3px #d9ccffd0,0 0 38px 8px #a98bff80,0 0 90px 22px #8a6cf540}
+#ledfx .lw{position:absolute;top:0;bottom:0;width:26vw;opacity:0;will-change:opacity}
+#ledfx .lw.l{left:0;background:linear-gradient(90deg,#c8b8ff2e,#c8b8ff00)}
+#ledfx .lw.r{right:0;background:linear-gradient(270deg,#c8b8ff2e,#c8b8ff00)}
+@media(max-width:600px){#ledfx .lx{top:16px;bottom:16px;width:2px}#ledfx .l{left:4px}#ledfx .r{right:4px}}
+/* tie-in: while "Still working" is up, each strike lifts the dark veil for an instant, so the lightning reveals the work behind it */
+#wip .wveil{opacity:calc(1 - var(--ledfl,0) * .55)}
+/* boot: the opening line strikes like lightning while the panel opens out of it */
+#wip .wbolt{position:absolute;z-index:3;top:50%;height:2px;margin-top:-.5px;left:50%;width:0;opacity:0;pointer-events:none;border-radius:2px;
+  background:linear-gradient(90deg,#fff0,#fff 8%,#fff 92%,#fff0);box-shadow:0 0 5px 1px #f4f0ff,0 0 16px 3px #d9ccffc0,0 0 44px 8px #a98bff70,0 0 110px 20px #8a6cf530}
+</style>
+<script>
+(()=>{
+  const box=document.getElementById('ledfx'),root=document.documentElement;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){box.remove();return}
+  const SG=[...box.querySelectorAll('.sg')],WS=[...box.querySelectorAll('.lw')],R=Math.random;
+  let run=null,raf=0,timer=0;
+
+  /* WLED "Lightning": every flash lights a random stretch of the strip (start and length random),
+     hard on and hard off. A dim leader first, a breath, then a ragged run of bright hits. */
+  const piece=()=>{const s=R()*.8;return[s,Math.max(.18,R()*(1-s))]};
+  function burst(t){
+    const ev=[];
+    ev.push([t,.08,.22,...piece()]);t+=.08+.17+R()*.08;               /* leader */
+    for(let i=0,n=4+(R()*5|0);i<n;i++){                              /* main flashes */
+      const d=.03+R()*.05;ev.push([t,d,.5+R()*.5,...piece()]);t+=d+.045+R()*.13;
+    }
+    if(R()<.75){const s=R()*.25;ev.push([t,.07,1,s,Math.min(1-s,.6+R()*.4)]);t+=.07}  /* the big one */
+    return[ev,t];
+  }
+
+  function fire(ox){
+    if(run)return;
+    const near=ox==null?(R()<.5?0:1):(ox<innerWidth/2?0:1);
+    const ev=[],ends=[];
+    [0,1].forEach(i=>{const[e,end]=burst(i===near?0:.03+R()*.12);ev[i]=e;ends[i]=end});
+    run={ev,end:Math.max(...ends)+.05,t0:performance.now()};
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);
+  }
+  function tick(now){
+    const t=(now-run.t0)/1000;let top=0;
+    SG.forEach((el,i)=>{
+      const f=run.ev[i].find(([s,d])=>t>=s&&t<s+d);
+      if(f){const[,,b,st,len]=f;el.style.top=(st*100).toFixed(2)+'%';el.style.height=(len*100).toFixed(2)+'%';el.style.opacity=b;WS[i].style.opacity=(b*b).toFixed(3);top=Math.max(top,b)}
+      else{el.style.opacity=0;WS[i].style.opacity=0}
+    });
+    root.style.setProperty('--ledfl',top.toFixed(3));
+    if(t>run.end){root.style.setProperty('--ledfl',0);run=null;return}
+    raf=requestAnimationFrame(tick);
+  }
+
+  function schedule(){clearTimeout(timer);timer=setTimeout(()=>{if(!document.hidden)fire();schedule()},35000+R()*40000)}
+  schedule();
+
+  /* boot line: synced to the existing .wline animation clock (delay .2s, grows from the centre, panel opens at .75s) */
+  (()=>{
+    const wl=document.querySelector('#wip .wline');if(!wl||!wl.getAnimations)return;
+    const an=wl.getAnimations()[0];if(!an)return;
+    const bolt=document.createElement('i');bolt.className='wbolt';bolt.setAttribute('aria-hidden','true');wl.after(bolt);
+    const ev=[[.34,.05,.35,0]];                                    /* dim leader */
+    let t=.42;for(let i=0,n=3+(R()*3|0);i<n;i++){const d=.03+R()*.035;ev.push([t,d,.55+R()*.45,0]);t+=d+.03+R()*.05}
+    ev.push([.75,.075,1,1],[.87+R()*.04,.04,.7,0],[.98+R()*.05,.045,.45,0]);   /* full strike as the panel opens, then dying flickers */
+    const pieces=ev.map(([, , ,full])=>full?null:[R(),R()]);
+    const step=()=>{
+      const t=(an.currentTime||0)/1000;
+      const m=getComputedStyle(wl).transform,sx=m&&m!=='none'?parseFloat(m.slice(7)):0;   /* how much of the line is drawn */
+      const k=ev.findIndex(([s,d])=>t>=s&&t<s+d);
+      if(k>=0&&sx>.02){
+        const[,,b,full]=ev[k];let a=.5-sx/2,w=sx;
+        if(!full){const[u,v]=pieces[k];const len=Math.max(.14,v*w*.85);a=a+u*(w-len);w=len}
+        bolt.style.left=(a*100).toFixed(2)+'%';bolt.style.width=(w*100).toFixed(2)+'%';bolt.style.opacity=b;
+      }else bolt.style.opacity=0;
+      if(t<1.2&&an.playState!=='finished')requestAnimationFrame(step);else bolt.remove();
+    };
+    requestAnimationFrame(step);
+  })();
+  /* a click or tap anywhere that isn't a link, button or field (scrolling doesn't count) */
+  document.addEventListener('click',e=>{
+    if(e.button>0)return;
+    const tg=e.target;if(tg.closest&&tg.closest('a,button,input,textarea,select,label,summary,[role="button"],[contenteditable],iframe,video'))return;
+    fire(e.clientX);
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&run)run.end=0});
+  window.__led=x=>fire(x);   /* for testing */
+})();
+</script>
+
 </body>
 </html>

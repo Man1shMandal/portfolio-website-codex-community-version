@@ -1,2 +1,7 @@
 .vercel
 .env*
+.DS_Store
+Claude outputs/
+.claude/
+Inspiration intro effect.mp4
+photos-preview.html
