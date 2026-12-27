@@ -1,25 +1,53 @@
-# Portfolio Studio — Codex Community Meetup
+# Portfolio Website — Codex Community Version
 
-An event prototype for a portfolio that can turn work updates into polished portfolio stories. It uses the real Manish.engineer site and its existing stories as sample data, and opens directly into the interactive demo.
+A demo-first portfolio studio built for the Codex Community event. It explores a practical idea: turn a work update into a considered portfolio story, review it, and publish it without editing the site’s source.
 
-## Demo
+The prototype uses Manish’s existing portfolio and project history as sample content. It opens directly into the interactive walkthrough.
 
-The walkthrough starts with the Critical FAIR story, creates an editable portfolio draft, and simulates publishing inside the demo. Close the demo to explore the portfolio. The owner editor can update profile fields, add posts, edit timeline stories, and hide or restore entries.
+## Screenshots
+
+**Demo on desktop**
+
+![Portfolio Studio demo on desktop](screenshots/portfolio-demo-desktop.jpg)
+
+**Generated draft and publish preview**
+
+![Editable portfolio draft on desktop](screenshots/portfolio-draft-desktop.jpg)
+
+**Demo on mobile**
+
+![Portfolio Studio demo on a mobile screen](screenshots/portfolio-demo-mobile.jpg)
+
+## Walkthrough
+
+1. Start with the existing Critical FAIR project story.
+2. Create a portfolio draft from the sample.
+3. Edit the headline or story and see the preview update as you type.
+4. Publish the preview inside the demo.
+
+Closing the demo reveals the portfolio. Use **View portfolio demo** on the portfolio page to reopen it.
+
+## Owner editor
+
+The owner editor is hidden from the public controls. Open it with `Ctrl+Shift+E` on Windows/Linux or `⌘+Shift+E` on Mac, then enter the demo password `build2026`.
+
+The editor can update profile details, add posts, edit timeline stories, and hide or restore timeline entries. Edits are stored in this browser’s local storage.
 
 ## Run locally
 
-Open `index.html` directly or run:
+Open `index.html` directly, or start a local server:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-The page is dependency-free and works on static hosting, including GitHub Pages.
+Then open <http://localhost:8000>.
 
-## Owner editor
+The site has no build step or external runtime dependencies and can be served by static hosting such as GitHub Pages.
 
-The owner editor is hidden from public controls. Open it with `Ctrl+Shift+E` (Windows/Linux) or `⌘+Shift+E` (Mac); the demo password is `build2026`. Edits stay in browser local storage. This client-side password gate is for the demo only.
+## Prototype scope
 
-## Scope
-
-The LinkedIn connection and live publishing are represented by the walkthrough. This event prototype does not connect to LinkedIn or publish to a live portfolio backend.
+- The LinkedIn-to-portfolio flow is simulated with a real story from the existing site.
+- The demo publish action does not update a live portfolio.
+- The owner password gate is client-side and is not real authentication.
+- Owner edits stay in the current browser; there is no shared database or sync service.
